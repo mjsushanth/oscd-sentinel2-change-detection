@@ -1,0 +1,409 @@
+{
+  "notebook": "05_first_learned_experiment.ipynb",
+  "data_provenance": "real",
+  "device": "mps",
+  "torch_version": "2.13.0",
+  "architecture": {
+    "name": "SiameseUNet",
+    "n_bands": 13,
+    "base_width": 24,
+    "dropout": 0.15,
+    "levels": 3,
+    "comparison": "absolute difference of shared-encoder features at 3 scales",
+    "n_parameters": 268657,
+    "parameters_per_change_object": 225.4
+  },
+  "data": {
+    "tile_size": 96,
+    "stride": 48,
+    "fit_cities": [
+      "abudhabi",
+      "aguasclaras",
+      "beirut",
+      "bercy",
+      "bordeaux",
+      "cupertino",
+      "hongkong",
+      "mumbai",
+      "paris",
+      "pisa",
+      "saclay_e"
+    ],
+    "validation_cities": [
+      "beihai",
+      "nantes",
+      "rennes"
+    ],
+    "test_cities": [
+      "brasilia",
+      "chongqing",
+      "dubai",
+      "lasvegas",
+      "milano",
+      "montpellier",
+      "norcia",
+      "rio",
+      "saclay_w",
+      "valencia"
+    ],
+    "n_fit_tiles": 2167,
+    "n_validation_tiles": 485,
+    "n_test_tiles": 1244,
+    "fit_change_rate_pct": 2.418,
+    "split_level": "whole pairs (never tiles) -- required by nb03's 24x-270x autocorrelation"
+  },
+  "training": {
+    "epochs": 24,
+    "batch_size": 16,
+    "optimiser": "AdamW(lr=1.5e-3, weight_decay=3e-4)",
+    "scheduler": "CosineAnnealingLR",
+    "loss": "BCEWithLogits(pos_weight=40.4) + soft Dice",
+    "pos_weight": 40.35,
+    "augmentation": "random flips + 90-degree rotations, applied identically to both dates",
+    "seconds_total": 185.6,
+    "seconds_per_epoch": 7.73,
+    "selection_metric": "validation average precision (threshold-free)",
+    "best_epoch": 3,
+    "best_val_average_precision": 0.3503,
+    "val_ap_std_across_epochs": 0.0454,
+    "val_ap_min": 0.1551,
+    "val_ap_max": 0.3503,
+    "loss_first": 1.8366,
+    "loss_last": 1.252
+  },
+  "evaluation": {
+    "threshold": 0.825,
+    "threshold_tuned_on": "3 validation cities from the TRAIN split",
+    "prediction_reconstruction": "overlapping tiles averaged onto full canvas",
+    "metric_type": "PIXEL-counting, whole-image (same footing as notebook 04)",
+    "per_pair": {
+      "brasilia": {
+        "tp": 3303.0,
+        "fp": 5497.0,
+        "fn": 1939.0,
+        "tn": 192338.0,
+        "precision": 0.3753,
+        "recall": 0.6301,
+        "f1": 0.4704,
+        "iou": 0.3076,
+        "false_positive_rate": 0.0278,
+        "accuracy_diagnostic_only": 0.9634,
+        "n_actual_positive": 5242.0,
+        "n_predicted_positive": 8800.0
+      },
+      "chongqing": {
+        "tp": 4489.0,
+        "fp": 2530.0,
+        "fn": 24148.0,
+        "tn": 365953.0,
+        "precision": 0.6395,
+        "recall": 0.1568,
+        "f1": 0.2518,
+        "iou": 0.144,
+        "false_positive_rate": 0.0069,
+        "accuracy_diagnostic_only": 0.9328,
+        "n_actual_positive": 28637.0,
+        "n_predicted_positive": 7019.0
+      },
+      "dubai": {
+        "tp": 19678.0,
+        "fp": 12622.0,
+        "fn": 29011.0,
+        "tn": 429405.0,
+        "precision": 0.6092,
+        "recall": 0.4042,
+        "f1": 0.4859,
+        "iou": 0.321,
+        "false_positive_rate": 0.0286,
+        "accuracy_diagnostic_only": 0.9152,
+        "n_actual_positive": 48689.0,
+        "n_predicted_positive": 32300.0
+      },
+      "lasvegas": {
+        "tp": 38192.0,
+        "fp": 33512.0,
+        "fn": 7078.0,
+        "tn": 511202.0,
+        "precision": 0.5326,
+        "recall": 0.8436,
+        "f1": 0.653,
+        "iou": 0.4848,
+        "false_positive_rate": 0.0615,
+        "accuracy_diagnostic_only": 0.9312,
+        "n_actual_positive": 45270.0,
+        "n_predicted_positive": 71704.0
+      },
+      "milano": {
+        "tp": 855.0,
+        "fp": 1349.0,
+        "fn": 1564.0,
+        "tn": 300342.0,
+        "precision": 0.3879,
+        "recall": 0.3535,
+        "f1": 0.3699,
+        "iou": 0.2269,
+        "false_positive_rate": 0.0045,
+        "accuracy_diagnostic_only": 0.9904,
+        "n_actual_positive": 2419.0,
+        "n_predicted_positive": 2204.0
+      },
+      "montpellier": {
+        "tp": 10784.0,
+        "fp": 7430.0,
+        "fn": 2270.0,
+        "tn": 171642.0,
+        "precision": 0.5921,
+        "recall": 0.8261,
+        "f1": 0.6898,
+        "iou": 0.5265,
+        "false_positive_rate": 0.0415,
+        "accuracy_diagnostic_only": 0.9495,
+        "n_actual_positive": 13054.0,
+        "n_predicted_positive": 18214.0
+      },
+      "norcia": {
+        "tp": 296.0,
+        "fp": 4290.0,
+        "fn": 931.0,
+        "tn": 87268.0,
+        "precision": 0.0645,
+        "recall": 0.2412,
+        "f1": 0.1018,
+        "iou": 0.0537,
+        "false_positive_rate": 0.0469,
+        "accuracy_diagnostic_only": 0.9437,
+        "n_actual_positive": 1227.0,
+        "n_predicted_positive": 4586.0
+      },
+      "rio": {
+        "tp": 3987.0,
+        "fp": 4796.0,
+        "fn": 4565.0,
+        "tn": 137030.0,
+        "precision": 0.4539,
+        "recall": 0.4662,
+        "f1": 0.46,
+        "iou": 0.2987,
+        "false_positive_rate": 0.0338,
+        "accuracy_diagnostic_only": 0.9378,
+        "n_actual_positive": 8552.0,
+        "n_predicted_positive": 8783.0
+      },
+      "saclay_w": {
+        "tp": 465.0,
+        "fp": 5627.0,
+        "fn": 4553.0,
+        "tn": 428987.0,
+        "precision": 0.0763,
+        "recall": 0.0927,
+        "f1": 0.0837,
+        "iou": 0.0437,
+        "false_positive_rate": 0.0129,
+        "accuracy_diagnostic_only": 0.9768,
+        "n_actual_positive": 5018.0,
+        "n_predicted_positive": 6092.0
+      },
+      "valencia": {
+        "tp": 624.0,
+        "fp": 124896.0,
+        "fn": 345.0,
+        "tn": 92143.0,
+        "precision": 0.005,
+        "recall": 0.644,
+        "f1": 0.0099,
+        "iou": 0.005,
+        "false_positive_rate": 0.5755,
+        "accuracy_diagnostic_only": 0.4255,
+        "n_actual_positive": 969.0,
+        "n_predicted_positive": 125520.0
+      }
+    },
+    "summary": {
+      "f1": {
+        "mean": 0.3576,
+        "std": 0.2258
+      },
+      "iou": {
+        "mean": 0.2412,
+        "std": 0.1716
+      },
+      "precision": {
+        "mean": 0.3737,
+        "std": 0.2293
+      },
+      "recall": {
+        "mean": 0.4658,
+        "std": 0.2516
+      }
+    }
+  },
+  "comparison_to_own_baseline": {
+    "source": "notebook 04, same 10 test pairs, same metric definition",
+    "baseline_f1": [
+      0.237,
+      0.15
+    ],
+    "baseline_iou": [
+      0.143,
+      0.097
+    ],
+    "learned_f1": [
+      0.3576,
+      0.2258
+    ],
+    "learned_iou": [
+      0.2412,
+      0.1716
+    ],
+    "f1_ratio": 1.509,
+    "iou_ratio": 1.687,
+    "caveat": "n=10 test pairs with per-pair std of similar magnitude to the difference. Direction is consistent; magnitude is not precisely established. No significance test claimed."
+  },
+  "NOT_comparable_to_published": "269k parameters, 11 training cities, 24 epochs, no hyperparameter search, on a laptop GPU. Published deep-learning results on OSCD are believed substantially better, but no such number was fetched in this repository, so none is quoted. This experiment is comparable ONLY to this project's own classical baselines.",
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.8366493064244882,
+      "val_average_precision": 0.2526884037150546,
+      "val_best_f1": 0.30391696750902525
+    },
+    {
+      "epoch": 2,
+      "loss": 1.6798219572964164,
+      "val_average_precision": 0.2476574092626493,
+      "val_best_f1": 0.2936962942771986
+    },
+    {
+      "epoch": 3,
+      "loss": 1.6115153965226066,
+      "val_average_precision": 0.3503085085226358,
+      "val_best_f1": 0.43546659072107624
+    },
+    {
+      "epoch": 4,
+      "loss": 1.5937407497552116,
+      "val_average_precision": 0.15511010537811334,
+      "val_best_f1": 0.21989931281464745
+    },
+    {
+      "epoch": 5,
+      "loss": 1.5588107418232817,
+      "val_average_precision": 0.2903717272524646,
+      "val_best_f1": 0.36855561379063495
+    },
+    {
+      "epoch": 6,
+      "loss": 1.5463107925546187,
+      "val_average_precision": 0.3162202065561812,
+      "val_best_f1": 0.3763704134716757
+    },
+    {
+      "epoch": 7,
+      "loss": 1.5202069271529497,
+      "val_average_precision": 0.3458678143370183,
+      "val_best_f1": 0.4043655778894472
+    },
+    {
+      "epoch": 8,
+      "loss": 1.4796562329601681,
+      "val_average_precision": 0.2612342407339899,
+      "val_best_f1": 0.3237334861173634
+    },
+    {
+      "epoch": 9,
+      "loss": 1.4552780685195958,
+      "val_average_precision": 0.22009592013611542,
+      "val_best_f1": 0.25820926555420703
+    },
+    {
+      "epoch": 10,
+      "loss": 1.4328052208728377,
+      "val_average_precision": 0.27118808211610207,
+      "val_best_f1": 0.3344583675523883
+    },
+    {
+      "epoch": 11,
+      "loss": 1.4081083022893492,
+      "val_average_precision": 0.29693343128804545,
+      "val_best_f1": 0.3253095547585361
+    },
+    {
+      "epoch": 12,
+      "loss": 1.432706228862669,
+      "val_average_precision": 0.3051499734905719,
+      "val_best_f1": 0.3712934310910392
+    },
+    {
+      "epoch": 13,
+      "loss": 1.4018069689979078,
+      "val_average_precision": 0.2794043985407571,
+      "val_best_f1": 0.3434838940995282
+    },
+    {
+      "epoch": 14,
+      "loss": 1.3622340597091978,
+      "val_average_precision": 0.3469315101026082,
+      "val_best_f1": 0.4288590523113524
+    },
+    {
+      "epoch": 15,
+      "loss": 1.338111332390349,
+      "val_average_precision": 0.2261439162669605,
+      "val_best_f1": 0.17012672192303785
+    },
+    {
+      "epoch": 16,
+      "loss": 1.322961611631118,
+      "val_average_precision": 0.3303351336705246,
+      "val_best_f1": 0.3251635505464827
+    },
+    {
+      "epoch": 17,
+      "loss": 1.3189857853245615,
+      "val_average_precision": 0.2830364129311763,
+      "val_best_f1": 0.3495976786779989
+    },
+    {
+      "epoch": 18,
+      "loss": 1.2907494725749742,
+      "val_average_precision": 0.3100277696493385,
+      "val_best_f1": 0.38158542410331764
+    },
+    {
+      "epoch": 19,
+      "loss": 1.2760663418160312,
+      "val_average_precision": 0.30958193660739847,
+      "val_best_f1": 0.3479660994111861
+    },
+    {
+      "epoch": 20,
+      "loss": 1.2753506185384627,
+      "val_average_precision": 0.2597172248168357,
+      "val_best_f1": 0.27647041987463866
+    },
+    {
+      "epoch": 21,
+      "loss": 1.2616103335245448,
+      "val_average_precision": 0.3326516119851077,
+      "val_best_f1": 0.412008359931203
+    },
+    {
+      "epoch": 22,
+      "loss": 1.2563468012657923,
+      "val_average_precision": 0.2636222486764109,
+      "val_best_f1": 0.2517909467762958
+    },
+    {
+      "epoch": 23,
+      "loss": 1.2447618823146072,
+      "val_average_precision": 0.24458723714121045,
+      "val_best_f1": 0.20490829825616355
+    },
+    {
+      "epoch": 24,
+      "loss": 1.2520129505697901,
+      "val_average_precision": 0.26810175878522163,
+      "val_best_f1": 0.2615214086805151
+    }
+  ]
+}

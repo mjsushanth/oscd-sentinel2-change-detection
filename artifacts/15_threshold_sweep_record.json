@@ -1,0 +1,152 @@
+{
+ "script": "scripts/run_threshold_sweep.py",
+ "addresses": [
+  "RD-20260729-04",
+  "RD-20260729-08",
+  "READ_ACROSS R5"
+ ],
+ "date_utc": "2026-07-29T10:43:30Z",
+ "arm": "13 bands, 4 seeds (the headline arm), re-scored from saved checkpoints",
+ "methodology": {
+  "no_retraining": true,
+  "weights": [
+   "13band_seed0.pt",
+   "13band_seed1.pt",
+   "13band_seed2.pt",
+   "13band_seed3.pt"
+  ],
+  "original_grid": "linspace(0.05, 0.95, 37) -- 37 points",
+  "extended_grid": "original plus linspace(0.955, 0.999, 45) -- 82 points",
+  "threshold_chosen_on": "the 3 validation cities only, for BOTH grids -- protocol unchanged",
+  "oracle_sweep": "per-pair, 60 steps over percentile [50, 99.95], as notebook 04",
+  "oracle_is_a_bound_not_a_result": true,
+  "gate": "re-scored test F1 reproduced against 14_headline_arm_record.json",
+  "max_reproduction_error": 0.0,
+  "metric_type": "PIXEL-counting, whole-image, mean per pair",
+  "data_provenance": "real"
+ },
+ "per_seed": [
+  {
+   "seed": 0,
+   "checkpoint": "13band_seed0.pt",
+   "original": {
+    "chosen_threshold": 0.95,
+    "validation_f1": 0.43595,
+    "test_f1": 0.39008,
+    "at_grid_boundary": true
+   },
+   "extended": {
+    "chosen_threshold": 0.95,
+    "validation_f1": 0.43595,
+    "test_f1": 0.39008,
+    "at_grid_boundary": false
+   },
+   "oracle": {
+    "test_f1": 0.49208
+   },
+   "reproduces_run_record": {
+    "stored_test_f1": 0.39008,
+    "stored_threshold": 0.95,
+    "abs_deviation": 0.0
+   }
+  },
+  {
+   "seed": 1,
+   "checkpoint": "13band_seed1.pt",
+   "original": {
+    "chosen_threshold": 0.75,
+    "validation_f1": 0.4174,
+    "test_f1": 0.33856,
+    "at_grid_boundary": false
+   },
+   "extended": {
+    "chosen_threshold": 0.75,
+    "validation_f1": 0.4174,
+    "test_f1": 0.33856,
+    "at_grid_boundary": false
+   },
+   "oracle": {
+    "test_f1": 0.43238
+   },
+   "reproduces_run_record": {
+    "stored_test_f1": 0.33856,
+    "stored_threshold": 0.75,
+    "abs_deviation": 0.0
+   }
+  },
+  {
+   "seed": 2,
+   "checkpoint": "13band_seed2.pt",
+   "original": {
+    "chosen_threshold": 0.775,
+    "validation_f1": 0.46537,
+    "test_f1": 0.40441,
+    "at_grid_boundary": false
+   },
+   "extended": {
+    "chosen_threshold": 0.775,
+    "validation_f1": 0.46537,
+    "test_f1": 0.40441,
+    "at_grid_boundary": false
+   },
+   "oracle": {
+    "test_f1": 0.445
+   },
+   "reproduces_run_record": {
+    "stored_test_f1": 0.40441,
+    "stored_threshold": 0.775,
+    "abs_deviation": 0.0
+   }
+  },
+  {
+   "seed": 3,
+   "checkpoint": "13band_seed3.pt",
+   "original": {
+    "chosen_threshold": 0.925,
+    "validation_f1": 0.37065,
+    "test_f1": 0.38081,
+    "at_grid_boundary": false
+   },
+   "extended": {
+    "chosen_threshold": 0.925,
+    "validation_f1": 0.37065,
+    "test_f1": 0.38081,
+    "at_grid_boundary": false
+   },
+   "oracle": {
+    "test_f1": 0.45667
+   },
+   "reproduces_run_record": {
+    "stored_test_f1": 0.38081,
+    "stored_threshold": 0.925,
+    "abs_deviation": 0.0
+   }
+  }
+ ],
+ "summary": {
+  "original_grid_test_f1_mean": 0.37846,
+  "extended_grid_test_f1_mean": 0.37846,
+  "delta": 0.0,
+  "n_thresholds_moved": 0,
+  "learned_oracle_test_f1_mean": 0.45653
+ },
+ "matched_2x2_f1_4seed": {
+  "classical": {
+   "honest": 0.2371,
+   "oracle": 0.3136
+  },
+  "learned": {
+   "honest": 0.37846,
+   "oracle": 0.45653
+  },
+  "ratio_learned_over_classical": {
+   "honest": 1.59623,
+   "oracle": 1.45578
+  },
+  "pct_lost_to_threshold_choice": {
+   "classical": 24.39,
+   "learned": 17.1
+  }
+ },
+ "seconds": 6.4
+}

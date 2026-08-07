@@ -1,0 +1,569 @@
+{
+ "script": "scripts/run_a3_adaptive.py",
+ "ablation_id": "A3",
+ "date_utc": "2026-07-29T04:55:54Z",
+ "question": "Can a label-free adaptive per-scene threshold recover the 24.2% of achievable F1 that E005 measured as lost to blind threshold choice?",
+ "pre_registered_prediction_from_E011": "A good label-free adaptive threshold closes a large fraction of the classical-to-learned gap, because the two arms differ by only 1.048x on AUC but 1.508x on F1.",
+ "methodology": {
+  "scorer": "absdiff_corrected",
+  "tuned_on": "14 train pairs only",
+  "reported_on": "10 held-out test pairs",
+  "tuned_fixed_percentile": 97.5,
+  "tuned_mad_kappa": 8.0,
+  "rate_model": {
+   "form": "least squares on log(change rate)",
+   "features_selected": [
+    "log_elapsed_days"
+   ],
+   "feature_selection": "leave-one-out CV on train, max 2 features (n=14)",
+   "leave_one_out_mae_by_subset": {
+    "log_elapsed_days": 0.51886,
+    "abs_offset_mean": 0.59234,
+    "score_skew": 0.63115,
+    "score_kurtosis": 0.68323,
+    "score_p99_over_p50": 0.75473,
+    "otsu_implied_rate": 0.6869,
+    "log_elapsed_days+abs_offset_mean": 0.56881,
+    "log_elapsed_days+score_skew": 0.58555,
+    "log_elapsed_days+score_kurtosis": 0.63621,
+    "log_elapsed_days+score_p99_over_p50": 0.58385,
+    "log_elapsed_days+otsu_implied_rate": 0.55764,
+    "abs_offset_mean+score_skew": 0.55659,
+    "abs_offset_mean+score_kurtosis": 0.63801,
+    "abs_offset_mean+score_p99_over_p50": 0.62797,
+    "abs_offset_mean+otsu_implied_rate": 0.59767,
+    "score_skew+score_kurtosis": 0.75496,
+    "score_skew+score_p99_over_p50": 0.8089,
+    "score_skew+otsu_implied_rate": 0.62269,
+    "score_kurtosis+score_p99_over_p50": 0.85843,
+    "score_kurtosis+otsu_implied_rate": 0.71459,
+    "score_p99_over_p50+otsu_implied_rate": 0.85045
+   },
+   "coefficients": [
+    -11.742737,
+    1.187475
+   ],
+   "train_residual_std_log": 0.53333
+  },
+  "oracle_strategies_are_bounds_not_results": true,
+  "metric_type": "PIXEL-counting, whole-image",
+  "data_provenance": "real"
+ },
+ "test_results": {
+  "fixed_train_percentile": {
+   "kind": "label-free",
+   "f1": {
+    "mean": 0.23708,
+    "std": 0.14985
+   },
+   "iou": {
+    "mean": 0.1427
+   },
+   "precision": {
+    "mean": 0.39391
+   },
+   "recall": {
+    "mean": 0.21703
+   },
+   "pct_of_ceiling": 75.6
+  },
+  "otsu": {
+   "kind": "label-free",
+   "f1": {
+    "mean": 0.26548,
+    "std": 0.23464
+   },
+   "iou": {
+    "mean": 0.17574
+   },
+   "precision": {
+    "mean": 0.23951
+   },
+   "recall": {
+    "mean": 0.49668
+   },
+   "pct_of_ceiling": 84.65
+  },
+  "mad_kappa": {
+   "kind": "label-free",
+   "f1": {
+    "mean": 0.25931,
+    "std": 0.20453
+   },
+   "iou": {
+    "mean": 0.16653
+   },
+   "precision": {
+    "mean": 0.38352
+   },
+   "recall": {
+    "mean": 0.23401
+   },
+   "pct_of_ceiling": 82.69
+  },
+  "predicted_rate": {
+   "kind": "label-free",
+   "f1": {
+    "mean": 0.21384,
+    "std": 0.14764
+   },
+   "iou": {
+    "mean": 0.12759
+   },
+   "precision": {
+    "mean": 0.42604
+   },
+   "recall": {
+    "mean": 0.16481
+   },
+   "pct_of_ceiling": 68.19
+  },
+  "oracle_rate": {
+   "kind": "ORACLE",
+   "f1": {
+    "mean": 0.3079,
+    "std": 0.21385
+   },
+   "iou": {
+    "mean": 0.2015
+   },
+   "precision": {
+    "mean": 0.30794
+   },
+   "recall": {
+    "mean": 0.30787
+   },
+   "pct_of_ceiling": 98.18
+  },
+  "oracle_bestf1": {
+   "kind": "ORACLE",
+   "f1": {
+    "mean": 0.3136,
+    "std": 0.20991
+   },
+   "iou": {
+    "mean": 0.20501
+   },
+   "precision": {
+    "mean": 0.30339
+   },
+   "recall": {
+    "mean": 0.37492
+   },
+   "pct_of_ceiling": 100.0
+  }
+ },
+ "train_f1_by_strategy": {
+  "fixed_train_percentile": 0.2545,
+  "otsu": 0.17125,
+  "mad_kappa": 0.24992,
+  "predicted_rate": 0.25028,
+  "oracle_rate": 0.26391,
+  "oracle_bestf1": 0.27658
+ },
+ "ceiling_f1": 0.3136,
+ "honest_floor_f1": 0.23708,
+ "best_label_free_strategy_on_test": "otsu",
+ "fraction_of_transfer_loss_recovered_hindsight": 0.37114,
+ "protocol_consistent": {
+  "note": "This project's rule is that nothing may be chosen using the test split, and that applies to choosing a strategy as well as tuning one. Selecting on train is the honest procedure; the hindsight number above is reported for contrast only.",
+  "strategy_selected_on_train": "fixed_train_percentile",
+  "its_test_f1": 0.23708,
+  "fraction_of_transfer_loss_recovered": -2e-05,
+  "train_test_rank_reversal": "otsu is the WORST strategy on train and the BEST on test. Train pools to 2.30% change and test to 5.17%, so a transferred prior looks good in-distribution and under-fires out of it, while a per-scene adaptive rule does the reverse."
+ },
+ "rate_prediction_on_test": {
+  "pearson_r_log": 0.3947,
+  "pearson_p": 0.25901,
+  "spearman_rho": 0.5515,
+  "spearman_p": 0.0984,
+  "per_city": {
+   "valencia": {
+    "predicted": 0.01169,
+    "true": 0.00444
+   },
+   "milano": {
+    "predicted": 0.00948,
+    "true": 0.00795
+   },
+   "montpellier": {
+    "predicted": 0.02259,
+    "true": 0.06794
+   },
+   "chongqing": {
+    "predicted": 0.00843,
+    "true": 0.07211
+   },
+   "rio": {
+    "predicted": 0.01381,
+    "true": 0.05687
+   },
+   "norcia": {
+    "predicted": 0.02326,
+    "true": 0.01322
+   },
+   "dubai": {
+    "predicted": 0.02359,
+    "true": 0.09922
+   },
+   "saclay_w": {
+    "predicted": 0.01371,
+    "true": 0.01141
+   },
+   "brasilia": {
+    "predicted": 0.02101,
+    "true": 0.02581
+   },
+   "lasvegas": {
+    "predicted": 0.0256,
+    "true": 0.07673
+   }
+  }
+ },
+ "comparison_to_learned": {
+  "learned_f1": 0.35763,
+  "learned_source": "artifacts/10_learned_auc_record.json (notebook 05, seed 0, 13 bands)",
+  "gap_at_fixed_percentile": 1.5085,
+  "gap_at_best_label_free": 1.3471,
+  "gap_at_oracle_ceiling": 1.1404
+ },
+ "per_pair": [
+  {
+   "city": "paris",
+   "split": "train",
+   "true_rate": 0.00288,
+   "predicted_rate": 0.00811,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.08705,
+    "otsu": 0.0485,
+    "mad_kappa": 0.07529,
+    "predicted_rate": 0.04229,
+    "oracle_rate": 0.02838,
+    "oracle_bestf1": 0.08726
+   }
+  },
+  {
+   "city": "mumbai",
+   "split": "train",
+   "true_rate": 0.02562,
+   "predicted_rate": 0.02359,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.26408,
+    "otsu": 0.18383,
+    "mad_kappa": 0.25363,
+    "predicted_rate": 0.26248,
+    "oracle_rate": 0.26444,
+    "oracle_bestf1": 0.26984
+   }
+  },
+  {
+   "city": "aguasclaras",
+   "split": "train",
+   "true_rate": 0.01866,
+   "predicted_rate": 0.02095,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.16623,
+    "otsu": 0.10581,
+    "mad_kappa": 0.17403,
+    "predicted_rate": 0.16114,
+    "oracle_rate": 0.15325,
+    "oracle_bestf1": 0.1743
+   }
+  },
+  {
+   "city": "abudhabi",
+   "split": "train",
+   "true_rate": 0.03761,
+   "predicted_rate": 0.02219,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.26453,
+    "otsu": 0.19432,
+    "mad_kappa": 0.20527,
+    "predicted_rate": 0.25779,
+    "oracle_rate": 0.27824,
+    "oracle_bestf1": 0.27993
+   }
+  },
+  {
+   "city": "nantes",
+   "split": "train",
+   "true_rate": 0.01135,
+   "predicted_rate": 0.02177,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.31549,
+    "otsu": 0.13667,
+    "mad_kappa": 0.33996,
+    "predicted_rate": 0.32704,
+    "oracle_rate": 0.34107,
+    "oracle_bestf1": 0.34318
+   }
+  },
+  {
+   "city": "rennes",
+   "split": "train",
+   "true_rate": 0.02584,
+   "predicted_rate": 0.01803,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.4632,
+    "otsu": 0.0,
+    "mad_kappa": 0.47529,
+    "predicted_rate": 0.42823,
+    "oracle_rate": 0.46364,
+    "oracle_bestf1": 0.48193
+   }
+  },
+  {
+   "city": "bercy",
+   "split": "train",
+   "true_rate": 0.00736,
+   "predicted_rate": 0.00618,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.16217,
+    "otsu": 0.12698,
+    "mad_kappa": 0.21299,
+    "predicted_rate": 0.24922,
+    "oracle_rate": 0.24665,
+    "oracle_bestf1": 0.25188
+   }
+  },
+  {
+   "city": "bordeaux",
+   "split": "train",
+   "true_rate": 0.00999,
+   "predicted_rate": 0.01396,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.0686,
+    "otsu": 0.07521,
+    "mad_kappa": 0.05572,
+    "predicted_rate": 0.08734,
+    "oracle_rate": 0.09918,
+    "oracle_bestf1": 0.10871
+   }
+  },
+  {
+   "city": "hongkong",
+   "split": "train",
+   "true_rate": 0.03565,
+   "predicted_rate": 0.01402,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.23523,
+    "otsu": 0.28218,
+    "mad_kappa": 0.23255,
+    "predicted_rate": 0.17554,
+    "oracle_rate": 0.27059,
+    "oracle_bestf1": 0.29671
+   }
+  },
+  {
+   "city": "pisa",
+   "split": "train",
+   "true_rate": 0.01639,
+   "predicted_rate": 0.0274,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.13508,
+    "otsu": 0.06146,
+    "mad_kappa": 0.15939,
+    "predicted_rate": 0.13236,
+    "oracle_rate": 0.14986,
+    "oracle_bestf1": 0.16531
+   }
+  },
+  {
+   "city": "saclay_e",
+   "split": "train",
+   "true_rate": 0.00989,
+   "predicted_rate": 0.01371,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.07082,
+    "otsu": 0.03676,
+    "mad_kappa": 0.04907,
+    "predicted_rate": 0.07578,
+    "oracle_rate": 0.07387,
+    "oracle_bestf1": 0.07614
+   }
+  },
+  {
+   "city": "beirut",
+   "split": "train",
+   "true_rate": 0.02686,
+   "predicted_rate": 0.02144,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.52418,
+    "otsu": 0.50202,
+    "mad_kappa": 0.48599,
+    "predicted_rate": 0.52607,
+    "oracle_rate": 0.52126,
+    "oracle_bestf1": 0.52619
+   }
+  },
+  {
+   "city": "beihai",
+   "split": "train",
+   "true_rate": 0.02487,
+   "predicted_rate": 0.01139,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.35976,
+    "otsu": 0.19287,
+    "mad_kappa": 0.34964,
+    "predicted_rate": 0.32912,
+    "oracle_rate": 0.35949,
+    "oracle_bestf1": 0.3597
+   }
+  },
+  {
+   "city": "cupertino",
+   "split": "train",
+   "true_rate": 0.02368,
+   "predicted_rate": 0.02628,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.44656,
+    "otsu": 0.45093,
+    "mad_kappa": 0.43012,
+    "predicted_rate": 0.44952,
+    "oracle_rate": 0.44486,
+    "oracle_bestf1": 0.45105
+   }
+  },
+  {
+   "city": "valencia",
+   "split": "test",
+   "true_rate": 0.00444,
+   "predicted_rate": 0.01169,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.03396,
+    "otsu": 0.02453,
+    "mad_kappa": 0.02282,
+    "predicted_rate": 0.02276,
+    "oracle_rate": 0.01135,
+    "oracle_bestf1": 0.03974
+   }
+  },
+  {
+   "city": "milano",
+   "split": "test",
+   "true_rate": 0.00795,
+   "predicted_rate": 0.00948,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.23713,
+    "otsu": 0.0,
+    "mad_kappa": 0.23713,
+    "predicted_rate": 0.27079,
+    "oracle_rate": 0.27119,
+    "oracle_bestf1": 0.27223
+   }
+  },
+  {
+   "city": "montpellier",
+   "split": "test",
+   "true_rate": 0.06794,
+   "predicted_rate": 0.02259,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.45495,
+    "otsu": 0.59254,
+    "mad_kappa": 0.57451,
+    "predicted_rate": 0.4261,
+    "oracle_rate": 0.59041,
+    "oracle_bestf1": 0.5929
+   }
+  },
+  {
+   "city": "chongqing",
+   "split": "test",
+   "true_rate": 0.07211,
+   "predicted_rate": 0.00843,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.28292,
+    "otsu": 0.41939,
+    "mad_kappa": 0.3297,
+    "predicted_rate": 0.13363,
+    "oracle_rate": 0.41305,
+    "oracle_bestf1": 0.42306
+   }
+  },
+  {
+   "city": "rio",
+   "split": "test",
+   "true_rate": 0.05687,
+   "predicted_rate": 0.01381,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.3102,
+    "otsu": 0.3597,
+    "mad_kappa": 0.31263,
+    "predicted_rate": 0.24068,
+    "oracle_rate": 0.36555,
+    "oracle_bestf1": 0.37219
+   }
+  },
+  {
+   "city": "norcia",
+   "split": "test",
+   "true_rate": 0.01322,
+   "predicted_rate": 0.02326,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.05526,
+    "otsu": 0.05086,
+    "mad_kappa": 0.05658,
+    "predicted_rate": 0.05674,
+    "oracle_rate": 0.06196,
+    "oracle_bestf1": 0.06404
+   }
+  },
+  {
+   "city": "dubai",
+   "split": "test",
+   "true_rate": 0.09922,
+   "predicted_rate": 0.02359,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.23978,
+    "otsu": 0.39156,
+    "mad_kappa": 0.19284,
+    "predicted_rate": 0.22973,
+    "oracle_rate": 0.40124,
+    "oracle_bestf1": 0.40195
+   }
+  },
+  {
+   "city": "saclay_w",
+   "split": "test",
+   "true_rate": 0.01141,
+   "predicted_rate": 0.01371,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.01887,
+    "otsu": 0.02667,
+    "mad_kappa": 0.01323,
+    "predicted_rate": 0.0201,
+    "oracle_rate": 0.01994,
+    "oracle_bestf1": 0.02661
+   }
+  },
+  {
+   "city": "brasilia",
+   "split": "test",
+   "true_rate": 0.02581,
+   "predicted_rate": 0.02101,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.2884,
+    "otsu": 0.13972,
+    "mad_kappa": 0.21173,
+    "predicted_rate": 0.28114,
+    "oracle_rate": 0.28811,
+    "oracle_bestf1": 0.2871
+   }
+  },
+  {
+   "city": "lasvegas",
+   "split": "test",
+   "true_rate": 0.07673,
+   "predicted_rate": 0.0256,
+   "f1_by_strategy": {
+    "fixed_train_percentile": 0.44935,
+    "otsu": 0.64978,
+    "mad_kappa": 0.64194,
+    "predicted_rate": 0.45675,
+    "oracle_rate": 0.65624,
+    "oracle_bestf1": 0.65616
+   }
+  }
+ ],
+ "seconds": 4.2
+}

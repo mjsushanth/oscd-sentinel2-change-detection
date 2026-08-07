@@ -1,0 +1,536 @@
+{
+ "script": "scripts/run_headline_arm.py",
+ "addresses": [
+  "READ_ACROSS R5 (re-opened)",
+  "RD-20260729-03",
+  "RD-20260729-04",
+  "RD-20260729-05",
+  "RD-20260729-08",
+  "RD-20260729-09"
+ ],
+ "date_utc": "2026-07-29T10:41:54Z",
+ "arm": "13 bands (SENTINEL2_BAND_ORDER), the headline configuration per RD-20260729-02",
+ "pre_registered_predictions": {
+  "determinism": "F1 reproduces E008 to 5 dp on all 4 seeds. Confidence: high.",
+  "average_precision": "AP ratio over classical will exceed the ROC-AUC ratio, as E014 found on the single-seed model. Confidence: moderate.",
+  "reviewer_prediction_not_testable_here": "The research-director predicted 13-band AP slightly BELOW 10-band AP. No 10-band AP exists (those weights were discarded), so this run cannot settle it.",
+  "matched_2x2": "The learned arm will lose less than the classical arm's 24.4% of achievable F1 to threshold choice. Confidence: moderate."
+ },
+ "methodology": {
+  "identical_to_E008": true,
+  "threshold_grid": "linspace(0.05, 0.95, 37) -- deliberately UNCHANGED to preserve the determinism check; the extended-grid question is answered post-hoc",
+  "epochs": 24,
+  "seeds": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "workers": 4,
+  "device": "mps",
+  "checkpoints_saved": true,
+  "metric_type": "PIXEL-counting, whole-image, stitched; pooled reported alongside mean",
+  "data_provenance": "real"
+ },
+ "determinism_check": {
+  "reference": "artifacts/07_ablation_record.json, 13-band runs (run_ablations.py)",
+  "stored_f1": {
+   "0": 0.39008,
+   "1": 0.33856,
+   "2": 0.40441,
+   "3": 0.38081
+  },
+  "this_run_f1": {
+   "0": 0.39008,
+   "1": 0.33856,
+   "2": 0.40441,
+   "3": 0.38081
+  },
+  "abs_deviation": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0
+  },
+  "reproduced_to_5dp": true
+ },
+ "summary": {
+  "f1_mean": 0.37846,
+  "f1_std": 0.02453,
+  "pooled_f1_mean": 0.4553,
+  "roc_auc_mean": 0.89643,
+  "roc_auc_std": 0.01625,
+  "average_precision_mean": 0.43096,
+  "average_precision_std": 0.03103
+ },
+ "ratios_vs_classical": {
+  "classical_source": "artifacts/04_baselines_record.json + 13_matched_metrics_record.json",
+  "classical_f1": 0.2371,
+  "classical_roc_auc": 0.80863,
+  "classical_average_precision": 0.28252,
+  "f1_ratio": 1.59623,
+  "roc_auc_ratio": 1.10858,
+  "average_precision_ratio": 1.52543,
+  "classical_oracle_pct_of_learned_honest_f1": 82.86
+ },
+ "threshold_boundary": {
+  "n_at_boundary": 1,
+  "chosen": {
+   "0": 0.95,
+   "1": 0.75,
+   "2": 0.775,
+   "3": 0.925
+  }
+ },
+ "runs": [
+  {
+   "label": "13band_seed0",
+   "seed": 0,
+   "n_bands": 13,
+   "bands": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B8A",
+    "B09",
+    "B10",
+    "B11",
+    "B12"
+   ],
+   "correct_offset": false,
+   "n_parameters": 268657,
+   "epochs": 24,
+   "best_epoch": 12,
+   "best_val_average_precision": 0.40641,
+   "val_ap_min": 0.13874,
+   "val_ap_max": 0.40641,
+   "chosen_threshold": 0.95,
+   "threshold_grid_bounds": [
+    0.05,
+    0.95
+   ],
+   "threshold_at_grid_boundary": true,
+   "validation_f1_at_chosen_threshold": 0.43595,
+   "checkpoint": "13band_seed0.pt",
+   "test_summary": {
+    "f1": {
+     "mean": 0.39008,
+     "std": 0.21258
+    },
+    "iou": {
+     "mean": 0.26512,
+     "std": 0.17421
+    },
+    "precision": {
+     "mean": 0.61241,
+     "std": 0.24443
+    },
+    "recall": {
+     "mean": 0.31946,
+     "std": 0.2106
+    }
+   },
+   "test_pooled": {
+    "f1": 0.52723,
+    "iou": 0.35799,
+    "precision": 0.71131,
+    "recall": 0.41884,
+    "tp": 66628,
+    "fp": 27042,
+    "fn": 92449,
+    "tn": 2891817
+   },
+   "test_auc": {
+    "mean": 0.9221,
+    "std": 0.06248,
+    "min": 0.74885,
+    "max": 0.97847
+   },
+   "test_average_precision": {
+    "mean": 0.48117,
+    "std": 0.24351,
+    "min": 0.02013,
+    "max": 0.81356
+   },
+   "test_per_city_f1": {
+    "valencia": 0.06219,
+    "milano": 0.26307,
+    "montpellier": 0.66029,
+    "chongqing": 0.27129,
+    "rio": 0.4338,
+    "norcia": 0.32638,
+    "dubai": 0.42219,
+    "saclay_w": 0.12589,
+    "brasilia": 0.597,
+    "lasvegas": 0.73866
+   },
+   "test_per_city_auc": {
+    "valencia": 0.74885,
+    "milano": 0.97847,
+    "montpellier": 0.96834,
+    "chongqing": 0.94091,
+    "rio": 0.93021,
+    "norcia": 0.94424,
+    "dubai": 0.91406,
+    "saclay_w": 0.9267,
+    "brasilia": 0.89998,
+    "lasvegas": 0.9692
+   },
+   "test_per_city_average_precision": {
+    "valencia": 0.02013,
+    "milano": 0.42482,
+    "montpellier": 0.81356,
+    "chongqing": 0.64853,
+    "rio": 0.45885,
+    "norcia": 0.40072,
+    "dubai": 0.56874,
+    "saclay_w": 0.14377,
+    "brasilia": 0.52185,
+    "lasvegas": 0.81074
+   },
+   "seconds": 626.3
+  },
+  {
+   "label": "13band_seed1",
+   "seed": 1,
+   "n_bands": 13,
+   "bands": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B8A",
+    "B09",
+    "B10",
+    "B11",
+    "B12"
+   ],
+   "correct_offset": false,
+   "n_parameters": 268657,
+   "epochs": 24,
+   "best_epoch": 4,
+   "best_val_average_precision": 0.36659,
+   "val_ap_min": 0.16747,
+   "val_ap_max": 0.36659,
+   "chosen_threshold": 0.75,
+   "threshold_grid_bounds": [
+    0.05,
+    0.95
+   ],
+   "threshold_at_grid_boundary": false,
+   "validation_f1_at_chosen_threshold": 0.4174,
+   "checkpoint": "13band_seed1.pt",
+   "test_summary": {
+    "f1": {
+     "mean": 0.33856,
+     "std": 0.20502
+    },
+    "iou": {
+     "mean": 0.22195,
+     "std": 0.14824
+    },
+    "precision": {
+     "mean": 0.28275,
+     "std": 0.19858
+    },
+    "recall": {
+     "mean": 0.64004,
+     "std": 0.21511
+    }
+   },
+   "test_pooled": {
+    "f1": 0.34092,
+    "iou": 0.20549,
+    "precision": 0.22373,
+    "recall": 0.71595,
+    "tp": 113891,
+    "fp": 395170,
+    "fn": 45186,
+    "tn": 2523689
+   },
+   "test_auc": {
+    "mean": 0.87822,
+    "std": 0.09482,
+    "min": 0.6346,
+    "max": 0.97592
+   },
+   "test_average_precision": {
+    "mean": 0.40175,
+    "std": 0.26479,
+    "min": 0.00926,
+    "max": 0.81458
+   },
+   "test_per_city_f1": {
+    "valencia": 0.01146,
+    "milano": 0.45333,
+    "montpellier": 0.65748,
+    "chongqing": 0.42473,
+    "rio": 0.47759,
+    "norcia": 0.07962,
+    "dubai": 0.5153,
+    "saclay_w": 0.09138,
+    "brasilia": 0.25894,
+    "lasvegas": 0.4158
+   },
+   "test_per_city_auc": {
+    "valencia": 0.6346,
+    "milano": 0.97592,
+    "montpellier": 0.95853,
+    "chongqing": 0.9277,
+    "rio": 0.90364,
+    "norcia": 0.81646,
+    "dubai": 0.90386,
+    "saclay_w": 0.86741,
+    "brasilia": 0.84149,
+    "lasvegas": 0.95259
+   },
+   "test_per_city_average_precision": {
+    "valencia": 0.00926,
+    "milano": 0.33033,
+    "montpellier": 0.81458,
+    "chongqing": 0.51681,
+    "rio": 0.47172,
+    "norcia": 0.17529,
+    "dubai": 0.54969,
+    "saclay_w": 0.05451,
+    "brasilia": 0.30568,
+    "lasvegas": 0.78962
+   },
+   "seconds": 667.3
+  },
+  {
+   "label": "13band_seed2",
+   "seed": 2,
+   "n_bands": 13,
+   "bands": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B8A",
+    "B09",
+    "B10",
+    "B11",
+    "B12"
+   ],
+   "correct_offset": false,
+   "n_parameters": 268657,
+   "epochs": 24,
+   "best_epoch": 4,
+   "best_val_average_precision": 0.40561,
+   "val_ap_min": 0.14841,
+   "val_ap_max": 0.40561,
+   "chosen_threshold": 0.775,
+   "threshold_grid_bounds": [
+    0.05,
+    0.95
+   ],
+   "threshold_at_grid_boundary": false,
+   "validation_f1_at_chosen_threshold": 0.46537,
+   "checkpoint": "13band_seed2.pt",
+   "test_summary": {
+    "f1": {
+     "mean": 0.40441,
+     "std": 0.21029
+    },
+    "iou": {
+     "mean": 0.27543,
+     "std": 0.16834
+    },
+    "precision": {
+     "mean": 0.41107,
+     "std": 0.21723
+    },
+    "recall": {
+     "mean": 0.49315,
+     "std": 0.19602
+    }
+   },
+   "test_pooled": {
+    "f1": 0.45831,
+    "iou": 0.29728,
+    "precision": 0.41891,
+    "recall": 0.50591,
+    "tp": 80478,
+    "fp": 111636,
+    "fn": 78599,
+    "tn": 2807223
+   },
+   "test_auc": {
+    "mean": 0.89703,
+    "std": 0.06166,
+    "min": 0.74017,
+    "max": 0.97282
+   },
+   "test_average_precision": {
+    "mean": 0.40914,
+    "std": 0.24973,
+    "min": 0.0123,
+    "max": 0.80304
+   },
+   "test_per_city_f1": {
+    "valencia": 0.0207,
+    "milano": 0.43866,
+    "montpellier": 0.67544,
+    "chongqing": 0.37475,
+    "rio": 0.48921,
+    "norcia": 0.15837,
+    "dubai": 0.37354,
+    "saclay_w": 0.23941,
+    "brasilia": 0.54939,
+    "lasvegas": 0.72464
+   },
+   "test_per_city_auc": {
+    "valencia": 0.74017,
+    "milano": 0.97282,
+    "montpellier": 0.94229,
+    "chongqing": 0.89391,
+    "rio": 0.90006,
+    "norcia": 0.86077,
+    "dubai": 0.89467,
+    "saclay_w": 0.91756,
+    "brasilia": 0.88936,
+    "lasvegas": 0.95869
+   },
+   "test_per_city_average_precision": {
+    "valencia": 0.0123,
+    "milano": 0.31748,
+    "montpellier": 0.76994,
+    "chongqing": 0.48773,
+    "rio": 0.4716,
+    "norcia": 0.13706,
+    "dubai": 0.47704,
+    "saclay_w": 0.12997,
+    "brasilia": 0.48524,
+    "lasvegas": 0.80304
+   },
+   "seconds": 672.0
+  },
+  {
+   "label": "13band_seed3",
+   "seed": 3,
+   "n_bands": 13,
+   "bands": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B8A",
+    "B09",
+    "B10",
+    "B11",
+    "B12"
+   ],
+   "correct_offset": false,
+   "n_parameters": 268657,
+   "epochs": 24,
+   "best_epoch": 6,
+   "best_val_average_precision": 0.34234,
+   "val_ap_min": 0.09781,
+   "val_ap_max": 0.34234,
+   "chosen_threshold": 0.925,
+   "threshold_grid_bounds": [
+    0.05,
+    0.95
+   ],
+   "threshold_at_grid_boundary": false,
+   "validation_f1_at_chosen_threshold": 0.37065,
+   "checkpoint": "13band_seed3.pt",
+   "test_summary": {
+    "f1": {
+     "mean": 0.38081,
+     "std": 0.2421
+    },
+    "iou": {
+     "mean": 0.264,
+     "std": 0.19441
+    },
+    "precision": {
+     "mean": 0.46641,
+     "std": 0.27578
+    },
+    "recall": {
+     "mean": 0.40674,
+     "std": 0.22057
+    }
+   },
+   "test_pooled": {
+    "f1": 0.49476,
+    "iou": 0.32869,
+    "precision": 0.51695,
+    "recall": 0.47439,
+    "tp": 75465,
+    "fp": 70517,
+    "fn": 83612,
+    "tn": 2848342
+   },
+   "test_auc": {
+    "mean": 0.88836,
+    "std": 0.09713,
+    "min": 0.62297,
+    "max": 0.9742
+   },
+   "test_average_precision": {
+    "mean": 0.4318,
+    "std": 0.26281,
+    "min": 0.00883,
+    "max": 0.79789
+   },
+   "test_per_city_f1": {
+    "valencia": 0.02166,
+    "milano": 0.26842,
+    "montpellier": 0.72463,
+    "chongqing": 0.37002,
+    "rio": 0.43292,
+    "norcia": 0.1569,
+    "dubai": 0.45391,
+    "saclay_w": 0.06108,
+    "brasilia": 0.58632,
+    "lasvegas": 0.73226
+   },
+   "test_per_city_auc": {
+    "valencia": 0.62297,
+    "milano": 0.97169,
+    "montpellier": 0.9613,
+    "chongqing": 0.88131,
+    "rio": 0.91619,
+    "norcia": 0.8517,
+    "dubai": 0.92426,
+    "saclay_w": 0.91005,
+    "brasilia": 0.86989,
+    "lasvegas": 0.9742
+   },
+   "test_per_city_average_precision": {
+    "valencia": 0.00883,
+    "milano": 0.3292,
+    "montpellier": 0.78926,
+    "chongqing": 0.55512,
+    "rio": 0.44511,
+    "norcia": 0.13853,
+    "dubai": 0.59926,
+    "saclay_w": 0.11735,
+    "brasilia": 0.53741,
+    "lasvegas": 0.79789
+   },
+   "seconds": 662.6
+  }
+ ],
+ "wall_clock_seconds": 674.4
+}

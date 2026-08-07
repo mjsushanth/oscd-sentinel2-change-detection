@@ -1,0 +1,106 @@
+{
+  "generated_utc": "2026-07-28T22:04:20+00:00",
+  "project_root": "/Users/joel/MJS_ROOT/MJS_STUDY/RemSense GeoInt Research",
+  "python": {
+    "version": "3.12.13",
+    "executable": "/Users/joel/MJS_ROOT/MJS_STUDY/RemSense GeoInt Research/.venv/bin/python",
+    "implementation": "CPython"
+  },
+  "machine": {
+    "system": "Darwin",
+    "release": "25.5.0",
+    "machine": "arm64",
+    "processor": "arm"
+  },
+  "packages": [
+    {
+      "import_name": "numpy",
+      "ok": true,
+      "error": null,
+      "version": "2.5.1"
+    },
+    {
+      "import_name": "scipy",
+      "ok": true,
+      "error": null,
+      "version": "1.18.0"
+    },
+    {
+      "import_name": "matplotlib",
+      "ok": true,
+      "error": null,
+      "version": "3.11.1"
+    },
+    {
+      "import_name": "rasterio",
+      "ok": true,
+      "error": null,
+      "version": "1.5.0"
+    },
+    {
+      "import_name": "pystac_client",
+      "ok": true,
+      "error": null,
+      "version": "0.9.0"
+    },
+    {
+      "import_name": "torch",
+      "ok": true,
+      "error": null,
+      "version": "2.13.0"
+    },
+    {
+      "import_name": "torchvision",
+      "ok": true,
+      "error": null,
+      "version": "0.28.0"
+    },
+    {
+      "import_name": "torchgeo",
+      "ok": true,
+      "error": null,
+      "version": "0.9.0"
+    },
+    {
+      "import_name": "skimage",
+      "ok": true,
+      "error": null,
+      "version": "0.26.0"
+    },
+    {
+      "import_name": "sklearn",
+      "ok": true,
+      "error": null,
+      "version": "1.9.0"
+    },
+    {
+      "import_name": "pandas",
+      "ok": true,
+      "error": null,
+      "version": "3.0.5"
+    },
+    {
+      "import_name": "pytest",
+      "ok": true,
+      "error": null,
+      "version": "9.1.1"
+    }
+  ],
+  "torch_backends": {
+    "torch_importable": true,
+    "torch_version": "2.13.0",
+    "mps_built": true,
+    "mps_available": true,
+    "cuda_available": false,
+    "default_device_for_this_project": "mps",
+    "smoke_matmul_ok": true,
+    "smoke_matmul_value_finite": true
+  },
+  "rasterio_gdal": {
+    "rasterio_importable": true,
+    "rasterio_version": "1.5.0",
+    "gdal_version": "3.12.1",
+    "gdal_is_bundled": true,
+    "supported_driver_count": 59
+  }
+}

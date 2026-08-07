@@ -1,0 +1,78 @@
+<svg viewBox="0 0 900 660" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="660" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1F3864">The analysis pipeline, end to end</text>
+  <text x="450" y="50" text-anchor="middle" font-size="11.5" fill="#555">Every box maps to real code. Module names in monospace.</text>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2E5496"/></marker></defs>
+
+  <!-- stage 1 -->
+  <rect x="40" y="70" width="820" height="76" rx="5" fill="#DEEBF7" stroke="#2E5496"/>
+  <text x="56" y="90" font-size="12.5" font-weight="bold" fill="#1F3864">1 · READ — get pixels off disk without corrupting them</text>
+  <text x="56" y="110" font-size="11" font-family="monospace" fill="#333">remsense.io_stac: describe_raster · read_oscd_native_bands · dn_to_reflectance</text>
+  <text x="56" y="128" font-size="10.5" fill="#C00000">TRAP: rectified copies have crs=None · DN is uint16 (wraps) · DN 0 means NO_DATA but is undeclared</text>
+  <text x="56" y="142" font-size="10.5" fill="#375623">GUARANTEE: reports crs=None honestly · casts to float32 · never silently masks</text>
+
+  <line x1="450" y1="146" x2="450" y2="164" stroke="#2E5496" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- stage 2 fork -->
+  <rect x="40" y="168" width="400" height="92" rx="5" fill="#E2EFDA" stroke="#375623"/>
+  <text x="56" y="188" font-size="12.5" font-weight="bold" fill="#375623">2a · INDICES (interpretation path)</text>
+  <text x="56" y="208" font-size="11" font-family="monospace" fill="#333">remsense.indices: compute_all_indices</text>
+  <text x="56" y="226" font-size="10.5" fill="#222">6 indices, all one formula: (a−b)/(a+b)</text>
+  <text x="56" y="242" font-size="10.5" fill="#222">bounded [−1,1] · brightness-invariant · NaN if undefined</text>
+  <text x="56" y="256" font-size="10" fill="#C00000">4 of 6 mix resolutions → must resample first</text>
+
+  <rect x="460" y="168" width="400" height="92" rx="5" fill="#FFF2CC" stroke="#BF8F00"/>
+  <text x="476" y="188" font-size="12.5" font-weight="bold" fill="#7F6000">2b · SCORE (detection path)</text>
+  <text x="476" y="208" font-size="11" font-family="monospace" fill="#333">remsense.changedet: compute_score</text>
+  <text x="476" y="226" font-size="10.5" fill="#222">absdiff · log-ratio · CVA (all bands, Pythagoras)</text>
+  <text x="476" y="242" font-size="10.5" fill="#222">each with/without label-free offset correction</text>
+  <text x="476" y="256" font-size="10" fill="#375623">offset correction: AUC 0.660 → 0.830</text>
+
+  <line x1="660" y1="260" x2="660" y2="278" stroke="#2E5496" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- stage 3 -->
+  <rect x="460" y="282" width="400" height="86" rx="5" fill="#FFF2CC" stroke="#BF8F00"/>
+  <text x="476" y="302" font-size="12.5" font-weight="bold" fill="#7F6000">3 · THRESHOLD — turn a score into a decision</text>
+  <text x="476" y="322" font-size="11" font-family="monospace" fill="#333">otsu_threshold · percentile_threshold · apply_threshold</text>
+  <text x="476" y="340" font-size="10.5" fill="#C00000">A threshold is a parameter fitted to a CHANGE RATE.</text>
+  <text x="476" y="356" font-size="10.5" fill="#C00000">Transferring it costs 24.2% of achievable F1.</text>
+
+  <line x1="660" y1="368" x2="660" y2="386" stroke="#2E5496" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- stage 4 -->
+  <rect x="460" y="390" width="400" height="100" rx="5" fill="#F2F2F2" stroke="#808080"/>
+  <text x="476" y="410" font-size="12.5" font-weight="bold" fill="#1F3864">4 · SCORE IT — four counts, then metrics</text>
+  <text x="476" y="430" font-size="11" font-family="monospace" fill="#333">remsense.metrics: confusion_matrix → f1 · iou</text>
+  <text x="476" y="448" font-size="10.5" fill="#222">TP / FP / FN / TN, built by hand</text>
+  <text x="476" y="464" font-size="10.5" fill="#C00000">accuracy is BANNED (96.8% for doing nothing)</text>
+  <text x="476" y="480" font-size="10.5" fill="#375623">raises on shape mismatch · NaN when undefined</text>
+
+  <!-- learned path -->
+  <rect x="40" y="282" width="400" height="208" rx="5" fill="#FBE5E5" stroke="#C00000"/>
+  <text x="56" y="302" font-size="12.5" font-weight="bold" fill="#C00000">2c · LEARNED PATH</text>
+  <text x="56" y="322" font-size="11" font-family="monospace" fill="#333">remsense.tiling → Siamese U-Net (notebook 05)</text>
+  <text x="56" y="344" font-size="10.5" fill="#222">tile_pair() — pair sizes vary (23 distinct in 24)</text>
+  <text x="56" y="360" font-size="10.5" fill="#222">BandNormaliser — DN reaches 36,017; fit on TRAIN only</text>
+  <text x="56" y="376" font-size="10.5" fill="#222">split_tiles_by_pair() — by CITY, never by tile</text>
+  <text x="56" y="396" font-size="10.5" fill="#C00000">autocorrelation lift 24–270x → random splits LEAK</text>
+  <text x="56" y="416" font-size="10.5" fill="#222">Siamese: shared encoder, |A−B| at 3 scales</text>
+  <text x="56" y="432" font-size="10.5" fill="#222">loss = weighted BCE (pos_weight 40) + soft Dice</text>
+  <text x="56" y="452" font-size="10.5" fill="#C00000">225 params per change object → it overfits</text>
+  <text x="56" y="470" font-size="10.5" fill="#375623">stitch tiles back to whole images before scoring</text>
+  <text x="56" y="486" font-size="10" fill="#375623">(else metrics are not comparable to the baseline)</text>
+
+  <path d="M240 490 L240 512 L640 512 L640 500" stroke="#2E5496" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <line x1="660" y1="490" x2="660" y2="512" stroke="#2E5496" stroke-width="2"/>
+
+  <!-- stage 5 -->
+  <rect x="40" y="524" width="820" height="60" rx="5" fill="#EAF0FA" stroke="#2E5496"/>
+  <text x="56" y="544" font-size="12.5" font-weight="bold" fill="#1F3864">5 · RECORD — write it down so nothing is re-derived</text>
+  <text x="56" y="564" font-size="11" font-family="monospace" fill="#333">artifacts/NN_*_record.json  +  an entry in docs/EXPERIMENT_LOG.md</text>
+  <text x="56" y="578" font-size="10.5" fill="#375623">notebook 06 reads only these JSON files — single source of truth, so the summary cannot disagree with the experiment</text>
+
+  <rect x="40" y="596" width="820" height="48" rx="5" fill="#ffffff" stroke="#808080" stroke-dasharray="3,3"/>
+  <text x="56" y="616" font-size="11" font-weight="bold" fill="#1F3864">THE RULE:</text>
+  <text x="130" y="616" font-size="11" fill="#222">notebooks are narrative · modules are machinery · if it would be pasted twice, it belongs in src/remsense/ with a test</text>
+  <text x="56" y="634" font-size="11" font-weight="bold" fill="#1F3864">EPISTEMICS:</text>
+  <text x="142" y="634" font-size="11" fill="#222">every claim labelled VERIFIED or UNVERIFIED · no published benchmark figure is quoted anywhere, because none was fetched</text>
+</svg>

@@ -1,0 +1,210 @@
+{
+ "script": "scripts/run_matched_metrics.py",
+ "addresses": [
+  "RD-20260729-03",
+  "RD-20260729-08"
+ ],
+ "date_utc": "2026-07-29T09:26:07Z",
+ "question": "Two gaps: (03) every threshold-free number is ROC-AUC where the project's own doctrine requires average precision under 3.22% prevalence; (08) the learned arm has no oracle ceiling, so classical-at-oracle vs learned-at-honest is not a matched comparison.",
+ "scope_warning": "The learned arm is the notebook 05 checkpoint: 13 bands, SEED 0, the only saved weights in the project. Per RD-20260729-05 and landmine 16 this is NARRATIVE, NOT A RESULT. The 4-seed arms cannot be re-scored because their weights were not kept.",
+ "methodology": {
+  "classical_scorer": "absdiff_corrected",
+  "classical_threshold": "percentile p97.5 tuned on 14 train pairs (E005)",
+  "learned_threshold": 0.825,
+  "learned_threshold_tuned_on": "3 validation cities from the train split, stitched images",
+  "oracle_sweep_steps": 60,
+  "oracle_sweep_range": "percentile [50, 99.95] of each pair's own score, as notebook 04",
+  "oracle_is_a_bound_not_a_result": true,
+  "metric_type": "PIXEL-counting, whole-image, stitched from overlapping tiles",
+  "correctness_gate": "learned honest F1 reproduced against 05_learned_record.json",
+  "max_f1_deviation": 4.6e-05,
+  "gate_passed": true,
+  "data_provenance": "real"
+ },
+ "cross_check_vs_E005": {
+  "classical_f1_honest": {
+   "recomputed": 0.23708,
+   "stored": 0.2371,
+   "delta": -1.8e-05
+  },
+  "classical_auc": {
+   "recomputed": 0.80741,
+   "stored": 0.80863,
+   "delta": -0.001215
+  },
+  "classical_f1_oracle": {
+   "recomputed": 0.3136,
+   "stored": 0.3136,
+   "delta": -2e-06
+  }
+ },
+ "matched_2x2_f1": {
+  "classical": {
+   "honest": 0.23708,
+   "oracle": 0.3136
+  },
+  "learned": {
+   "honest": 0.35763,
+   "oracle": 0.41429
+  },
+  "ratio_learned_over_classical": {
+   "honest": 1.50845,
+   "oracle": 1.3211
+  },
+  "gap_to_own_ceiling_pct": {
+   "classical": 24.4,
+   "learned": 13.68
+  }
+ },
+ "threshold_free": {
+  "classical": {
+   "roc_auc": 0.80741,
+   "average_precision": 0.28252
+  },
+  "learned": {
+   "roc_auc": 0.84746,
+   "average_precision": 0.37757
+  },
+  "ratio_learned_over_classical": {
+   "roc_auc": 1.04961,
+   "average_precision": 1.33646
+  },
+  "per_city_learned_wins": {
+   "roc_auc": 7,
+   "average_precision": 9
+  }
+ },
+ "per_city": [
+  {
+   "city": "valencia",
+   "change_rate": 0.00444,
+   "learned_f1_honest": 0.00987,
+   "learned_f1_oracle": 0.02028,
+   "classical_f1_honest": 0.03396,
+   "classical_f1_oracle": 0.03974,
+   "learned_auc": 0.5688,
+   "learned_ap": 0.00637,
+   "classical_auc": 0.74818,
+   "classical_ap": 0.01395,
+   "f1_deviation_vs_record": 3.4e-05
+  },
+  {
+   "city": "milano",
+   "change_rate": 0.00795,
+   "learned_f1_honest": 0.36989,
+   "learned_f1_oracle": 0.38573,
+   "classical_f1_honest": 0.23713,
+   "classical_f1_oracle": 0.27223,
+   "learned_auc": 0.94167,
+   "learned_ap": 0.25256,
+   "classical_auc": 0.9136,
+   "classical_ap": 0.17469,
+   "f1_deviation_vs_record": 1e-05
+  },
+  {
+   "city": "montpellier",
+   "change_rate": 0.06794,
+   "learned_f1_honest": 0.68978,
+   "learned_f1_oracle": 0.73571,
+   "classical_f1_honest": 0.45495,
+   "classical_f1_oracle": 0.5929,
+   "learned_auc": 0.94672,
+   "learned_ap": 0.79008,
+   "classical_auc": 0.90146,
+   "classical_ap": 0.61883,
+   "f1_deviation_vs_record": 2.1e-05
+  },
+  {
+   "city": "chongqing",
+   "change_rate": 0.07211,
+   "learned_f1_honest": 0.25179,
+   "learned_f1_oracle": 0.43648,
+   "classical_f1_honest": 0.28292,
+   "classical_f1_oracle": 0.42306,
+   "learned_auc": 0.8437,
+   "learned_ap": 0.39921,
+   "classical_auc": 0.86212,
+   "classical_ap": 0.37698,
+   "f1_deviation_vs_record": 5e-06
+  },
+  {
+   "city": "rio",
+   "change_rate": 0.05687,
+   "learned_f1_honest": 0.45999,
+   "learned_f1_oracle": 0.47223,
+   "classical_f1_honest": 0.3102,
+   "classical_f1_oracle": 0.37219,
+   "learned_auc": 0.91688,
+   "learned_ap": 0.43914,
+   "classical_auc": 0.84873,
+   "classical_ap": 0.34627,
+   "f1_deviation_vs_record": 6e-06
+  },
+  {
+   "city": "norcia",
+   "change_rate": 0.01322,
+   "learned_f1_honest": 0.10184,
+   "learned_f1_oracle": 0.11284,
+   "classical_f1_honest": 0.05526,
+   "classical_f1_oracle": 0.06404,
+   "learned_auc": 0.74629,
+   "learned_ap": 0.06244,
+   "classical_auc": 0.69025,
+   "classical_ap": 0.04895,
+   "f1_deviation_vs_record": 4.1e-05
+  },
+  {
+   "city": "dubai",
+   "change_rate": 0.09922,
+   "learned_f1_honest": 0.48594,
+   "learned_f1_oracle": 0.52329,
+   "classical_f1_honest": 0.23978,
+   "classical_f1_oracle": 0.40195,
+   "learned_auc": 0.84629,
+   "learned_ap": 0.5051,
+   "classical_auc": 0.78102,
+   "classical_ap": 0.34995,
+   "f1_deviation_vs_record": 4.3e-05
+  },
+  {
+   "city": "saclay_w",
+   "change_rate": 0.01141,
+   "learned_f1_honest": 0.08371,
+   "learned_f1_oracle": 0.15232,
+   "classical_f1_honest": 0.01887,
+   "classical_f1_oracle": 0.02661,
+   "learned_auc": 0.89516,
+   "learned_ap": 0.07529,
+   "classical_auc": 0.56329,
+   "classical_ap": 0.01379,
+   "f1_deviation_vs_record": 8e-06
+  },
+  {
+   "city": "brasilia",
+   "change_rate": 0.02581,
+   "learned_f1_honest": 0.47045,
+   "learned_f1_oracle": 0.56977,
+   "classical_f1_honest": 0.2884,
+   "classical_f1_oracle": 0.2871,
+   "learned_auc": 0.82784,
+   "learned_ap": 0.46386,
+   "classical_auc": 0.85885,
+   "classical_ap": 0.18679,
+   "f1_deviation_vs_record": 4.6e-05
+  },
+  {
+   "city": "lasvegas",
+   "change_rate": 0.07673,
+   "learned_f1_honest": 0.653,
+   "learned_f1_oracle": 0.73429,
+   "classical_f1_honest": 0.44935,
+   "classical_f1_oracle": 0.65616,
+   "learned_auc": 0.94129,
+   "learned_ap": 0.78166,
+   "classical_auc": 0.90661,
+   "classical_ap": 0.69495,
+   "f1_deviation_vs_record": 0.0
+  }
+ ],
+ "seconds": 4.4
+}

@@ -1,0 +1,535 @@
+{
+  "script": "scripts/run_ablations.py",
+  "date_utc": "2026-07-29T00:55:08Z",
+  "device": "mps",
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "epochs": 24,
+    "identical_to_notebook_05": true,
+    "atmospheric_bands_dropped_in_arm_B": [
+      "B01",
+      "B09",
+      "B10"
+    ]
+  },
+  "runs": [
+    {
+      "label": "13band_seed0",
+      "seed": 0,
+      "n_bands": 13,
+      "bands": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B8A",
+        "B09",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "n_parameters": 268657,
+      "epochs": 24,
+      "best_epoch": 12,
+      "best_val_average_precision": 0.40641,
+      "val_ap_min": 0.13874,
+      "val_ap_max": 0.40641,
+      "chosen_threshold": 0.95,
+      "test_summary": {
+        "f1": {
+          "mean": 0.39008,
+          "std": 0.21258
+        },
+        "iou": {
+          "mean": 0.26512,
+          "std": 0.17421
+        },
+        "precision": {
+          "mean": 0.61241,
+          "std": 0.24443
+        },
+        "recall": {
+          "mean": 0.31946,
+          "std": 0.2106
+        }
+      },
+      "test_per_city_f1": {
+        "valencia": 0.06219,
+        "milano": 0.26307,
+        "montpellier": 0.66029,
+        "chongqing": 0.27129,
+        "rio": 0.4338,
+        "norcia": 0.32638,
+        "dubai": 0.42219,
+        "saclay_w": 0.12589,
+        "brasilia": 0.597,
+        "lasvegas": 0.73866
+      },
+      "seconds": 185.6
+    },
+    {
+      "label": "10band_seed0",
+      "seed": 0,
+      "n_bands": 10,
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "n_parameters": 268009,
+      "epochs": 24,
+      "best_epoch": 7,
+      "best_val_average_precision": 0.36636,
+      "val_ap_min": 0.22933,
+      "val_ap_max": 0.36636,
+      "chosen_threshold": 0.85,
+      "test_summary": {
+        "f1": {
+          "mean": 0.40844,
+          "std": 0.23486
+        },
+        "iou": {
+          "mean": 0.2851,
+          "std": 0.19517
+        },
+        "precision": {
+          "mean": 0.46057,
+          "std": 0.28673
+        },
+        "recall": {
+          "mean": 0.49035,
+          "std": 0.20669
+        }
+      },
+      "test_per_city_f1": {
+        "valencia": 0.02024,
+        "milano": 0.39951,
+        "montpellier": 0.76383,
+        "chongqing": 0.40107,
+        "rio": 0.46479,
+        "norcia": 0.16473,
+        "dubai": 0.41451,
+        "saclay_w": 0.14067,
+        "brasilia": 0.56788,
+        "lasvegas": 0.74713
+      },
+      "seconds": 184.5
+    },
+    {
+      "label": "13band_seed1",
+      "seed": 1,
+      "n_bands": 13,
+      "bands": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B8A",
+        "B09",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "n_parameters": 268657,
+      "epochs": 24,
+      "best_epoch": 4,
+      "best_val_average_precision": 0.36659,
+      "val_ap_min": 0.16747,
+      "val_ap_max": 0.36659,
+      "chosen_threshold": 0.75,
+      "test_summary": {
+        "f1": {
+          "mean": 0.33856,
+          "std": 0.20502
+        },
+        "iou": {
+          "mean": 0.22195,
+          "std": 0.14824
+        },
+        "precision": {
+          "mean": 0.28275,
+          "std": 0.19858
+        },
+        "recall": {
+          "mean": 0.64004,
+          "std": 0.21511
+        }
+      },
+      "test_per_city_f1": {
+        "valencia": 0.01146,
+        "milano": 0.45333,
+        "montpellier": 0.65748,
+        "chongqing": 0.42473,
+        "rio": 0.47759,
+        "norcia": 0.07962,
+        "dubai": 0.5153,
+        "saclay_w": 0.09138,
+        "brasilia": 0.25894,
+        "lasvegas": 0.4158
+      },
+      "seconds": 190.5
+    },
+    {
+      "label": "10band_seed1",
+      "seed": 1,
+      "n_bands": 10,
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "n_parameters": 268009,
+      "epochs": 24,
+      "best_epoch": 4,
+      "best_val_average_precision": 0.34899,
+      "val_ap_min": 0.16849,
+      "val_ap_max": 0.34899,
+      "chosen_threshold": 0.8,
+      "test_summary": {
+        "f1": {
+          "mean": 0.44714,
+          "std": 0.21511
+        },
+        "iou": {
+          "mean": 0.31215,
+          "std": 0.17652
+        },
+        "precision": {
+          "mean": 0.4697,
+          "std": 0.2316
+        },
+        "recall": {
+          "mean": 0.49466,
+          "std": 0.1926
+        }
+      },
+      "test_per_city_f1": {
+        "valencia": 0.03821,
+        "milano": 0.45979,
+        "montpellier": 0.73907,
+        "chongqing": 0.30532,
+        "rio": 0.53663,
+        "norcia": 0.41013,
+        "dubai": 0.51672,
+        "saclay_w": 0.16336,
+        "brasilia": 0.57348,
+        "lasvegas": 0.72869
+      },
+      "seconds": 185.5
+    },
+    {
+      "label": "13band_seed2",
+      "seed": 2,
+      "n_bands": 13,
+      "bands": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B8A",
+        "B09",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "n_parameters": 268657,
+      "epochs": 24,
+      "best_epoch": 4,
+      "best_val_average_precision": 0.40561,
+      "val_ap_min": 0.14841,
+      "val_ap_max": 0.40561,
+      "chosen_threshold": 0.775,
+      "test_summary": {
+        "f1": {
+          "mean": 0.40441,
+          "std": 0.21029
+        },
+        "iou": {
+          "mean": 0.27543,
+          "std": 0.16834
+        },
+        "precision": {
+          "mean": 0.41107,
+          "std": 0.21723
+        },
+        "recall": {
+          "mean": 0.49315,
+          "std": 0.19602
+        }
+      },
+      "test_per_city_f1": {
+        "valencia": 0.0207,
+        "milano": 0.43866,
+        "montpellier": 0.67544,
+        "chongqing": 0.37475,
+        "rio": 0.48921,
+        "norcia": 0.15837,
+        "dubai": 0.37354,
+        "saclay_w": 0.23941,
+        "brasilia": 0.54939,
+        "lasvegas": 0.72464
+      },
+      "seconds": 186.6
+    },
+    {
+      "label": "10band_seed2",
+      "seed": 2,
+      "n_bands": 10,
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "n_parameters": 268009,
+      "epochs": 24,
+      "best_epoch": 9,
+      "best_val_average_precision": 0.40136,
+      "val_ap_min": 0.18986,
+      "val_ap_max": 0.40136,
+      "chosen_threshold": 0.875,
+      "test_summary": {
+        "f1": {
+          "mean": 0.45542,
+          "std": 0.22258
+        },
+        "iou": {
+          "mean": 0.32134,
+          "std": 0.18597
+        },
+        "precision": {
+          "mean": 0.47596,
+          "std": 0.25698
+        },
+        "recall": {
+          "mean": 0.54034,
+          "std": 0.18682
+        }
+      },
+      "test_per_city_f1": {
+        "valencia": 0.03389,
+        "milano": 0.40378,
+        "montpellier": 0.76816,
+        "chongqing": 0.45897,
+        "rio": 0.51085,
+        "norcia": 0.32799,
+        "dubai": 0.54578,
+        "saclay_w": 0.16084,
+        "brasilia": 0.60411,
+        "lasvegas": 0.7398
+      },
+      "seconds": 183.2
+    },
+    {
+      "label": "13band_seed3",
+      "seed": 3,
+      "n_bands": 13,
+      "bands": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B8A",
+        "B09",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "n_parameters": 268657,
+      "epochs": 24,
+      "best_epoch": 6,
+      "best_val_average_precision": 0.34234,
+      "val_ap_min": 0.09781,
+      "val_ap_max": 0.34234,
+      "chosen_threshold": 0.925,
+      "test_summary": {
+        "f1": {
+          "mean": 0.38081,
+          "std": 0.2421
+        },
+        "iou": {
+          "mean": 0.264,
+          "std": 0.19441
+        },
+        "precision": {
+          "mean": 0.46641,
+          "std": 0.27578
+        },
+        "recall": {
+          "mean": 0.40674,
+          "std": 0.22057
+        }
+      },
+      "test_per_city_f1": {
+        "valencia": 0.02166,
+        "milano": 0.26842,
+        "montpellier": 0.72463,
+        "chongqing": 0.37002,
+        "rio": 0.43292,
+        "norcia": 0.1569,
+        "dubai": 0.45391,
+        "saclay_w": 0.06108,
+        "brasilia": 0.58632,
+        "lasvegas": 0.73226
+      },
+      "seconds": 187.2
+    },
+    {
+      "label": "10band_seed3",
+      "seed": 3,
+      "n_bands": 10,
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "n_parameters": 268009,
+      "epochs": 24,
+      "best_epoch": 4,
+      "best_val_average_precision": 0.35443,
+      "val_ap_min": 0.17617,
+      "val_ap_max": 0.35443,
+      "chosen_threshold": 0.8,
+      "test_summary": {
+        "f1": {
+          "mean": 0.41537,
+          "std": 0.22408
+        },
+        "iou": {
+          "mean": 0.28724,
+          "std": 0.17946
+        },
+        "precision": {
+          "mean": 0.41874,
+          "std": 0.23548
+        },
+        "recall": {
+          "mean": 0.52401,
+          "std": 0.18545
+        }
+      },
+      "test_per_city_f1": {
+        "valencia": 0.01937,
+        "milano": 0.4022,
+        "montpellier": 0.74657,
+        "chongqing": 0.36976,
+        "rio": 0.50058,
+        "norcia": 0.25815,
+        "dubai": 0.52946,
+        "saclay_w": 0.10173,
+        "brasilia": 0.53558,
+        "lasvegas": 0.69026
+      },
+      "seconds": 184.3
+    }
+  ],
+  "A1_multi_seed": {
+    "question": "Is notebook 05's 1.51x-over-baseline figure stable across seeds?",
+    "n_seeds": 4,
+    "notebook_05_reported_f1": 0.3576,
+    "f1_values": [
+      0.39008,
+      0.33856,
+      0.40441,
+      0.38081
+    ],
+    "f1_mean": 0.37846,
+    "f1_std": 0.02453,
+    "f1_min": 0.33856,
+    "f1_max": 0.40441,
+    "f1_range": 0.06585,
+    "iou_mean": 0.25662,
+    "iou_std": 0.02051,
+    "baseline_f1": 0.237,
+    "ratio_mean": 1.5969,
+    "ratio_min": 1.4285,
+    "ratio_max": 1.7064,
+    "all_seeds_beat_baseline": true
+  },
+  "A2_band_subset": {
+    "question": "Do the 3 atmospheric bands (B01, B09, B10) help, hurt, or make no difference? Notebook 01 measured them at ~0.9% of B08's signal level.",
+    "paired_by_seed": [
+      {
+        "seed": 0,
+        "f1_13band": 0.39008,
+        "f1_10band": 0.40844,
+        "difference_10_minus_13": 0.018360000000000043
+      },
+      {
+        "seed": 1,
+        "f1_13band": 0.33856,
+        "f1_10band": 0.44714,
+        "difference_10_minus_13": 0.10857999999999995
+      },
+      {
+        "seed": 2,
+        "f1_13band": 0.40441,
+        "f1_10band": 0.45542,
+        "difference_10_minus_13": 0.05101
+      },
+      {
+        "seed": 3,
+        "f1_13band": 0.38081,
+        "f1_10band": 0.41537,
+        "difference_10_minus_13": 0.034560000000000035
+      }
+    ],
+    "f1_13band_mean": 0.37846,
+    "f1_10band_mean": 0.43159,
+    "mean_paired_difference": 0.05313,
+    "std_paired_difference": 0.03403,
+    "iou_13band_mean": 0.25662,
+    "iou_10band_mean": 0.30146,
+    "n_seeds_where_10band_better": 4,
+    "parameters_13band": 268657,
+    "parameters_10band": 268009
+  }
+}

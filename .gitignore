@@ -1,0 +1,82 @@
+# ---------------------------------------------------------------------------
+# Agent-facing internals — deliberately NOT published
+#
+# This project was built with autonomous coding agents. The files below are the
+# machinery that drove them: run prompts, progress ledgers, end-of-run session
+# summaries, and per-agent memory. They are working notes for the agents, not
+# documentation for a reader, and several contain verbatim operator
+# instructions. The published knowledge lives in docs/ instead.
+#
+# Two deliberate exceptions: reviews/REVIEW_QUEUE.md and docs/REVIEW_RESPONSES.md
+# ARE published. Four of this project's headline claims were deflated by that
+# review, and 42 citations across README and docs point at its finding IDs.
+# Without them the corrections would be unverifiable assertions.
+# ---------------------------------------------------------------------------
+AUTONOMOUS_RUN_PROMPT.md
+PROGRESS_LEDGER.md
+SESSION_REPORT.md
+guidance/
+.claude/
+CLAUDE.md
+.claude.json
+
+# ---------------------------------------------------------------------------
+# Data — re-downloaded from source, never redistributed
+#
+# OSCD labels are CC BY-NC-SA (non-commercial, share-alike) and LEVIR-CD is
+# academic-use-only with commercial use prohibited. No dataset content is
+# committed here. scripts/acquire_datasets.py refetches both from the original
+# providers, under those providers' terms, and is idempotent.
+#
+# data/README.md is the provenance record and IS published.
+# ---------------------------------------------------------------------------
+data/*
+!data/README.md
+*.tif
+*.tiff
+*.zip
+
+# ---------------------------------------------------------------------------
+# Model weights
+#
+# artifacts/05_siamese_unet_best.pt is kept (1.1 MB) so the R5 AUC numbers can
+# be reproduced without retraining. Per-epoch intermediates are not.
+# ---------------------------------------------------------------------------
+artifacts/checkpoints/
+
+# ---------------------------------------------------------------------------
+# Acquisition logs — contain local absolute paths, no analytical value
+# ---------------------------------------------------------------------------
+artifacts/download_*.log
+
+# ---------------------------------------------------------------------------
+# Environment and build
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.ruff_cache/
+.mypy_cache/
+
+# ---------------------------------------------------------------------------
+# OS and editor
+# ---------------------------------------------------------------------------
+.DS_Store
+.vscode/
+.idea/
+
+# ---------------------------------------------------------------------------
+# Working copies
+# ---------------------------------------------------------------------------
+*_BACKUP_*.xlsx
+*~

@@ -1,0 +1,1029 @@
+{
+  "script": "scripts/run_quantification.py",
+  "experiment_id": "E020",
+  "review_finding": "RD-20260729-14",
+  "date_utc": "2026-07-29T11:34:47Z",
+  "question": "Does classical quantification (Adjusted Count, Median Sweep) supply the calibrated label-free change rate that E012's regression could not?",
+  "pre_registered_predictions": {
+    "P1_slope_at_deployed": "The slope tpr - fpr at the deployed 97.5 percentile cutoff is small, 0.15 to 0.25, because E012 measured recall 0.217 there. At the Youden-J threshold it is larger, 0.25 to 0.45. Neither is close to 1, so amplification is 4x to 7x either way.",
+    "P2_sampling_error_is_negligible": "The analytic standard error from Kuha and Skinner's variance is below 0.003 for every test scene, because each contributes of order 100k+ pixels and n sits in the denominator. CONSEQUENCE, and this is the falsifiable part: any rate error above about 0.01 cannot be sampling noise, so it must be bias from tpr/fpr failing to transfer. This converts 'the estimator is too noisy at n=10 scenes' from a hypothesis into a claim that can be dismissed analytically.",
+    "P3_cc_span_explains_E012": "Classify and Count's span across the 10 test scenes will be roughly slope x truth span = 0.20 x 0.0948 = 0.019, and E012's regression span was 0.0172. Prediction: the two agree within a factor of 2. If they do, the same compression explains BOTH failures, and E012's collapse was never specifically about least squares.",
+    "P4_acc_restores_the_span": "Adjusted Count's span will be within a factor of 1.5 of the truth span 0.0948, because inverting the affine map is exact in expectation. Restoring the span is not the same as being accurate: the estimates may be correctly scaled and still individually wrong.",
+    "P5_slope_is_estimated_on_sand": "Leave-one-city-out slope at the Youden threshold varies by more than 2x across the 14 train cities, because a changed pixel in Dubai is desert-to-concrete and in Paris is concrete-to-concrete. That is covariate shift inside the label-shift assumption, and it is the most likely reason this fails.",
+    "P6_some_estimates_leave_the_unit_interval": "At least 1 of the 10 raw Adjusted Count estimates falls outside [0, 1] before clipping, most likely valencia at a true rate of 0.44%.",
+    "P7_rate_accuracy_beats_the_regression": "Median Sweep's mean absolute error on rate beats the E012 regression's. Confidence 65/35 -- the regression's magnitudes were dead, so this is a low bar.",
+    "P8_downstream_f1_is_the_hard_one": "Fed back into percentile_threshold, Median Sweep lands between 0.214 (the regression) and 0.279 on mean test F1. Whether it beats the 0.23708 honest baseline is close to a coin flip, 50/50: thresholding cares about getting the ORDER of scene rates right, and the regression already had Spearman +0.55, so a correctly scaled but mis-ordered estimate buys nothing. NOTE: no outcome here rescues P2 -- if F1 does not improve, the reason must be named, not left as 'too noisy'.",
+    "P9_scale_is_the_cause_not_the_estimator": "ADDED AFTER THE RAW ARM RAN, BEFORE THE robust_z ARM RAN. If the raw arm failed because the score is not on a common scale across scenes, then standardising each scene by its own median and MAD -- label-free, and the same statistic E012's mad_kappa used -- should largely repair it. Specifically: Spearman rho between the observed positive rate and true prevalence rises above +0.40 (raw arm: -0.151), and Adjusted Count's rate MAE falls below 0.05 (raw arm: 0.216). If both fail, the label-shift assumption is violated for a deeper reason than scale and quantification is simply the wrong tool for this scorer.",
+    "P10_repairing_the_scale_still_will_not_beat_the_baseline": "ADDED AT THE SAME TIME AS P9. Even if P9 holds, mean test F1 stays at or below the 0.23708 honest baseline. Confidence 60/40. E012 already showed the shape of this: its regression reached Spearman +0.55 on rate and still scored only 0.21384, because thresholding needs the rate right per scene and a rank-correct estimate is not that.",
+    "P12_landmine_15_fires_again_and_the_win_does_not_survive": "ADDED AFTER THE robust_z ARM RAN, AT THE SAME TIME AS P11. E012's honest protocol picked its strategy on train and got fixed_train_percentile (test F1 0.23708); otsu's 0.26548 was a hindsight number, because otsu was the WORST strategy on train. Median Sweep is now in exactly that position, so it must face the same gate. To compare like with like, the non-adaptive transferred prior is added as a quantifier of its own -- source_pooled_rate, the source split's own change rate, which is what fixed_train_percentile is when written as a rate estimate -- and every strategy is selected by leave-one-city-out on train. PREDICTION: source_pooled_rate beats median_sweep on leave-one-city-out train rate MAE, because train pools to 2.30% and the held-out train city is drawn from that same distribution, so the non-adaptive prior is nearly correct there by construction. Confidence 70/30. If it holds, the honest protocol still declines Median Sweep and its 0.26659 is a hindsight number -- landmine 15 firing for the third time in this project, and the finding is about the protocol, not about the estimator.",
+    "P11_the_transform_choice_must_survive_train_only_selection": "ADDED AFTER THE robust_z ARM RAN, BEFORE THE LEAVE-ONE-CITY-OUT BLOCK EXISTED. The robust_z arm beat the baseline, which means P10 was wrong AND that choosing robust_z is now a selection event on the test split -- exactly landmine 15's trap, and it does not stop being one because the outcome was pre-registered as a loss. So the choice has to be re-made using train only: calibrate on 13 train cities, quantify the 14th, repeat. PREDICTION: robust_z beats raw on leave-one-city-out train rate MAE by more than 3x, because the argument for it -- a cutoff in DN means something different in every city -- is a property of the scorer's units and has nothing to do with which cities are in test. If robust_z wins on train, the test result is a result. If it does not, the test result is a selection artefact and must be reported as one."
+  },
+  "methodology": {
+    "scorer": "absdiff_corrected",
+    "source_split": "14 train pairs, labelled",
+    "target_split": "10 test pairs; labels used only to score estimates and in the explicitly marked label_shift_assumption_check",
+    "score_transforms": [
+      "raw",
+      "robust_z"
+    ],
+    "threshold_units": "absolute, in each transform's own units, from pooled train percentiles",
+    "grid_percentiles": [
+      50.0,
+      99.95
+    ],
+    "grid_size": 80,
+    "rate_aggregation": "POOLED over pixels, not mean-per-scene",
+    "min_separation": 0.25,
+    "metric_type": "PIXEL-counting, whole-image",
+    "data_provenance": "real",
+    "oracle_strategies_are_bounds_not_results": true
+  },
+  "percentile_threshold_is_degenerate_for_quantification": {
+    "observed_positive_rate_per_test_scene": [
+      0.025004,
+      0.024994,
+      0.024999,
+      0.024992,
+      0.024977,
+      0.025004,
+      0.024998,
+      0.02498,
+      0.025,
+      0.024994
+    ],
+    "span_width": 2.7e-05,
+    "note": "A per-scene percentile flags the same fraction of every scene by construction, so its count carries no information about prevalence. This is why quantification needs a cutoff fixed in score units, and it is measured here rather than assumed."
+  },
+  "honest_protocol": {
+    "rule": "Nothing may be chosen using the test split -- which applies to choosing a score transform and a strategy, not only to tuning one. Selection is leave-one-city-out on the 14 train pairs, by rate MAE. Anything better on test than the selected strategy is a HINDSIGHT number and is labelled as such.",
+    "transform_selected_on_train_only": "robust_z",
+    "strategy_selected_on_train_only": "source_pooled_rate",
+    "its_test_f1": 0.22887,
+    "best_on_test_hindsight": "median_sweep",
+    "best_on_test_hindsight_f1": 0.26659,
+    "E012_honest_baseline_f1": 0.23708,
+    "E012_ceiling_f1": 0.3136
+  },
+  "train_leave_one_city_out_selection": {
+    "raw": {
+      "protocol": "leave-one-city-out over the 14 train pairs; the test split has no vote",
+      "selection_metric": "rate_mae",
+      "rate_mae": {
+        "source_pooled_rate": 0.009369,
+        "cc_at_youden": 0.192155,
+        "acc_at_youden": 0.127373,
+        "acc_at_deployed": 0.046669,
+        "median_sweep": 0.141545,
+        "oracle_rate": 0.0
+      },
+      "f1_mean": {
+        "source_pooled_rate": 0.25237,
+        "cc_at_youden": 0.16438,
+        "acc_at_youden": 0.03257,
+        "acc_at_deployed": 0.0512,
+        "median_sweep": 0.04029,
+        "oracle_rate": 0.26391
+      }
+    },
+    "robust_z": {
+      "protocol": "leave-one-city-out over the 14 train pairs; the test split has no vote",
+      "selection_metric": "rate_mae",
+      "rate_mae": {
+        "source_pooled_rate": 0.009369,
+        "cc_at_youden": 0.163874,
+        "acc_at_youden": 0.027351,
+        "acc_at_deployed": 0.043911,
+        "median_sweep": 0.021722,
+        "oracle_rate": 0.0
+      },
+      "f1_mean": {
+        "source_pooled_rate": 0.25237,
+        "cc_at_youden": 0.13366,
+        "acc_at_youden": 0.19159,
+        "acc_at_deployed": 0.10843,
+        "median_sweep": 0.23207,
+        "oracle_rate": 0.26391
+      }
+    }
+  },
+  "arms": {
+    "raw": {
+      "transform": "raw",
+      "source_calibration": {
+        "youden_cutoff": 3162.0,
+        "youden_percentile_of_train": 77.82,
+        "youden_tpr": 0.74384,
+        "youden_fpr": 0.20942,
+        "youden_slope": 0.53441,
+        "youden_amplification": 1.871,
+        "deployed_cutoff": 8189.0,
+        "deployed_tpr": 0.29059,
+        "deployed_fpr": 0.01875,
+        "deployed_slope": 0.27185,
+        "deployed_amplification": 3.679,
+        "single_city_slope": {
+          "paris": 0.74667,
+          "mumbai": 0.39238,
+          "aguasclaras": 0.35196,
+          "abudhabi": 0.41672,
+          "nantes": 0.68085,
+          "rennes": 0.67529,
+          "bercy": 0.45578,
+          "bordeaux": 0.50544,
+          "hongkong": 0.51188,
+          "pisa": 0.22787,
+          "saclay_e": 0.20395,
+          "beirut": 0.67659,
+          "beihai": 0.55059,
+          "cupertino": 0.78036
+        },
+        "single_city_slope_ratio_max_over_min": 3.826
+      },
+      "label_shift_assumption_check": {
+        "what_it_assumes": "P(score | class) identical in every scene, so tpr and fpr at a fixed cutoff are constants. Measured on the 10 test scenes at the Youden cutoff. USES TEST LABELS as a diagnostic; no estimate above was formed from them.",
+        "test_tpr_at_youden": {
+          "valencia": 0.75439,
+          "milano": 0.54527,
+          "montpellier": 0.82013,
+          "chongqing": 0.56378,
+          "rio": 0.73258,
+          "norcia": 0.8533,
+          "dubai": 0.71688,
+          "saclay_w": 0.67497,
+          "brasilia": 0.69172,
+          "lasvegas": 0.85134
+        },
+        "test_fpr_at_youden": {
+          "valencia": 0.39433,
+          "milano": 0.02831,
+          "montpellier": 0.17199,
+          "chongqing": 0.08735,
+          "rio": 0.19123,
+          "norcia": 0.60175,
+          "dubai": 0.32108,
+          "saclay_w": 0.57259,
+          "brasilia": 0.17695,
+          "lasvegas": 0.17679
+        },
+        "train_pooled_tpr": 0.74384,
+        "train_pooled_fpr": 0.20942,
+        "test_fpr_span": [
+          0.02831,
+          0.60175
+        ],
+        "test_fpr_ratio_max_over_min": 21.26,
+        "test_tpr_span": [
+          0.54527,
+          0.8533
+        ]
+      },
+      "analytic_account_of_the_count_span": {
+        "truth_span_width": 0.094776,
+        "slope_at_youden": 0.53441,
+        "predicted_cc_span_slope_times_truth_span": 0.050649,
+        "measured_cc_span": 0.572654,
+        "ratio_measured_over_predicted": 11.3062,
+        "E012_regression_span_width": 0.01717,
+        "count_vs_truth_spearman_rho": -0.1515,
+        "count_vs_truth_spearman_p": 0.67607,
+        "note": "The predicted span uses the slope alone and no test measurement. If the measured span exceeds it, the affine count model itself is wrong, which means the label shift assumption is violated rather than merely noisy."
+      },
+      "n_estimates_outside_unit_interval": 3,
+      "max_analytic_standard_error": 0.002635,
+      "results": {
+        "source_pooled_rate": {
+          "kind": "label-free",
+          "rate_mae": 0.03157,
+          "rate_span": [
+            0.022976,
+            0.022976
+          ],
+          "rate_span_width": 0.0,
+          "spearman_rho_vs_truth": null,
+          "spearman_p": null,
+          "spearman_undefined_because_constant": true,
+          "f1_mean": 0.22887,
+          "f1_std": 0.1421,
+          "pct_of_ceiling": 72.98,
+          "per_pair_f1": {
+            "valencia": 0.0328,
+            "milano": 0.24282,
+            "montpellier": 0.43082,
+            "chongqing": 0.26943,
+            "rio": 0.2998,
+            "norcia": 0.05656,
+            "dubai": 0.22507,
+            "saclay_w": 0.01865,
+            "brasilia": 0.2877,
+            "lasvegas": 0.42503
+          }
+        },
+        "cc_at_youden": {
+          "kind": "label-free",
+          "rate_mae": 0.251034,
+          "rate_span": [
+            0.032422,
+            0.605076
+          ],
+          "rate_span_width": 0.572654,
+          "spearman_rho_vs_truth": -0.1515,
+          "spearman_p": 0.67607,
+          "spearman_undefined_because_constant": false,
+          "f1_mean": 0.23112,
+          "f1_std": 0.15496,
+          "pct_of_ceiling": 73.7,
+          "per_pair_f1": {
+            "valencia": 0.01675,
+            "milano": 0.21484,
+            "montpellier": 0.39246,
+            "chongqing": 0.41952,
+            "rio": 0.29877,
+            "norcia": 0.0399,
+            "dubai": 0.30954,
+            "saclay_w": 0.02615,
+            "brasilia": 0.16529,
+            "lasvegas": 0.42796
+          }
+        },
+        "acc_at_youden": {
+          "kind": "label-free",
+          "rate_mae": 0.216092,
+          "rate_span": [
+            0.0,
+            0.740351
+          ],
+          "rate_span_width": 0.740351,
+          "spearman_rho_vs_truth": -0.1902,
+          "spearman_p": 0.59867,
+          "spearman_undefined_because_constant": false,
+          "f1_mean": 0.15599,
+          "f1_std": 0.18711,
+          "pct_of_ceiling": 49.74,
+          "per_pair_f1": {
+            "valencia": 0.0182,
+            "milano": 0.0,
+            "montpellier": 0.28244,
+            "chongqing": 7e-05,
+            "rio": 0.30343,
+            "norcia": 0.0399,
+            "dubai": 0.33632,
+            "saclay_w": 0.02615,
+            "brasilia": 0.00038,
+            "lasvegas": 0.55305
+          }
+        },
+        "acc_at_deployed": {
+          "kind": "label-free",
+          "rate_mae": 0.082317,
+          "rate_span": [
+            0.0,
+            0.333834
+          ],
+          "rate_span_width": 0.333834,
+          "spearman_rho_vs_truth": 0.0307,
+          "spearman_p": 0.93296,
+          "spearman_undefined_because_constant": false,
+          "f1_mean": 0.19847,
+          "f1_std": 0.23772,
+          "pct_of_ceiling": 63.29,
+          "per_pair_f1": {
+            "valencia": 0.03495,
+            "milano": 0.0,
+            "montpellier": 0.58944,
+            "chongqing": 7e-05,
+            "rio": 0.27685,
+            "norcia": 0.04827,
+            "dubai": 0.39953,
+            "saclay_w": 0.0261,
+            "brasilia": 0.00038,
+            "lasvegas": 0.60916
+          }
+        },
+        "median_sweep": {
+          "kind": "label-free",
+          "rate_mae": 0.224927,
+          "rate_span": [
+            0.0,
+            0.78369
+          ],
+          "rate_span_width": 0.78369,
+          "spearman_rho_vs_truth": -0.1779,
+          "spearman_p": 0.62287,
+          "spearman_undefined_because_constant": false,
+          "f1_mean": 0.18775,
+          "f1_std": 0.22957,
+          "pct_of_ceiling": 59.87,
+          "per_pair_f1": {
+            "valencia": 0.01693,
+            "milano": 0.0,
+            "montpellier": 0.4944,
+            "chongqing": 7e-05,
+            "rio": 0.32153,
+            "norcia": 0.0399,
+            "dubai": 0.32972,
+            "saclay_w": 0.02615,
+            "brasilia": 0.00038,
+            "lasvegas": 0.64841
+          }
+        },
+        "oracle_rate": {
+          "kind": "ORACLE",
+          "rate_mae": 0.0,
+          "rate_span": [
+            0.004445,
+            0.09922
+          ],
+          "rate_span_width": 0.094775,
+          "spearman_rho_vs_truth": 1.0,
+          "spearman_p": 0.0,
+          "spearman_undefined_because_constant": false,
+          "f1_mean": 0.3079,
+          "f1_std": 0.21385,
+          "pct_of_ceiling": 98.18,
+          "per_pair_f1": {
+            "valencia": 0.01135,
+            "milano": 0.27119,
+            "montpellier": 0.59041,
+            "chongqing": 0.41305,
+            "rio": 0.36555,
+            "norcia": 0.06196,
+            "dubai": 0.40124,
+            "saclay_w": 0.01994,
+            "brasilia": 0.28811,
+            "lasvegas": 0.65624
+          }
+        }
+      },
+      "per_city": {
+        "valencia": {
+          "true_rate": 0.004444791016843418,
+          "n_finite_px": 218008,
+          "observed_rate_at_youden": 0.39593042457157535,
+          "observed_rate_at_deployed": 0.042021393710322555,
+          "raw_acc_at_youden_before_clipping": 0.349,
+          "acc_left_unit_interval": false,
+          "median_sweep_thresholds_used": 76,
+          "analytic_standard_error": 0.001673,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.75439,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.39433,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.39593,
+            "acc_at_youden": 0.348996,
+            "acc_at_deployed": 0.085608,
+            "median_sweep": 0.390661,
+            "oracle_rate": 0.004445
+          }
+        },
+        "milano": {
+          "true_rate": 0.007954358620236099,
+          "n_finite_px": 304110,
+          "observed_rate_at_youden": 0.0324224787083621,
+          "observed_rate_at_deployed": 0.0021801321890105555,
+          "raw_acc_at_youden_before_clipping": -0.3312,
+          "acc_left_unit_interval": true,
+          "median_sweep_thresholds_used": 76,
+          "analytic_standard_error": 0.001381,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.54527,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.02831,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.032422,
+            "acc_at_youden": 0.0,
+            "acc_at_deployed": 0.0,
+            "median_sweep": 0.0,
+            "oracle_rate": 0.007954
+          }
+        },
+        "montpellier": {
+          "true_rate": 0.06794499443073816,
+          "n_finite_px": 192126,
+          "observed_rate_at_youden": 0.216030105243434,
+          "observed_rate_at_deployed": 0.037324464153732445,
+          "raw_acc_at_youden_before_clipping": 0.01237,
+          "acc_left_unit_interval": false,
+          "median_sweep_thresholds_used": 76,
+          "analytic_standard_error": 0.001739,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.82013,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.17199,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.21603,
+            "acc_at_youden": 0.012365,
+            "acc_at_deployed": 0.06833,
+            "median_sweep": 0.029099,
+            "oracle_rate": 0.067945
+          }
+        },
+        "chongqing": {
+          "true_rate": 0.0721117042707494,
+          "n_finite_px": 397120,
+          "observed_rate_at_youden": 0.12170628525382755,
+          "observed_rate_at_deployed": 0.008269540692989524,
+          "raw_acc_at_youden_before_clipping": -0.16413,
+          "acc_left_unit_interval": true,
+          "median_sweep_thresholds_used": 76,
+          "analytic_standard_error": 0.001208,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.56378,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.08735,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.121706,
+            "acc_at_youden": 0.0,
+            "acc_at_deployed": 0.0,
+            "median_sweep": 0.0,
+            "oracle_rate": 0.072112
+          }
+        },
+        "rio": {
+          "true_rate": 0.05687002088071393,
+          "n_finite_px": 150378,
+          "observed_rate_at_youden": 0.2220138584101398,
+          "observed_rate_at_deployed": 0.023740174759605794,
+          "raw_acc_at_youden_before_clipping": 0.02356,
+          "acc_left_unit_interval": false,
+          "median_sweep_thresholds_used": 76,
+          "analytic_standard_error": 0.001967,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.73258,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.19123,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.222014,
+            "acc_at_youden": 0.023562,
+            "acc_at_deployed": 0.018359,
+            "median_sweep": 0.028379,
+            "oracle_rate": 0.05687
+          }
+        },
+        "norcia": {
+          "true_rate": 0.013224120278062187,
+          "n_finite_px": 92785,
+          "observed_rate_at_youden": 0.6050762515492806,
+          "observed_rate_at_deployed": 0.10950045804817589,
+          "raw_acc_at_youden_before_clipping": 0.74035,
+          "acc_left_unit_interval": false,
+          "median_sweep_thresholds_used": 76,
+          "analytic_standard_error": 0.002635,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.8533,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.60175,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.605076,
+            "acc_at_youden": 0.740351,
+            "acc_at_deployed": 0.333834,
+            "median_sweep": 0.78369,
+            "oracle_rate": 0.013224
+          }
+        },
+        "dubai": {
+          "true_rate": 0.09922032295665925,
+          "n_finite_px": 490716,
+          "observed_rate_at_youden": 0.3603509973182044,
+          "observed_rate_at_deployed": 0.053703160280080535,
+          "raw_acc_at_youden_before_clipping": 0.28242,
+          "acc_left_unit_interval": false,
+          "median_sweep_thresholds_used": 76,
+          "analytic_standard_error": 0.00111,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.71688,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.32108,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.360351,
+            "acc_at_youden": 0.282419,
+            "acc_at_deployed": 0.12858,
+            "median_sweep": 0.299933,
+            "oracle_rate": 0.09922
+          }
+        },
+        "saclay_w": {
+          "true_rate": 0.011414091785857262,
+          "n_finite_px": 439632,
+          "observed_rate_at_youden": 0.5737571423372275,
+          "observed_rate_at_deployed": 0.0792026058157732,
+          "raw_acc_at_youden_before_clipping": 0.68175,
+          "acc_left_unit_interval": false,
+          "median_sweep_thresholds_used": 76,
+          "analytic_standard_error": 0.001206,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.67497,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.57259,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.573757,
+            "acc_at_youden": 0.681747,
+            "acc_at_deployed": 0.222381,
+            "median_sweep": 0.719337,
+            "oracle_rate": 0.011414
+          }
+        },
+        "brasilia": {
+          "true_rate": 0.02581286901027689,
+          "n_finite_px": 203077,
+          "observed_rate_at_youden": 0.19023818551583882,
+          "observed_rate_at_deployed": 0.0069874973532207,
+          "raw_acc_at_youden_before_clipping": -0.0359,
+          "acc_left_unit_interval": true,
+          "median_sweep_thresholds_used": 76,
+          "analytic_standard_error": 0.00169,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.69172,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.17695,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.190238,
+            "acc_at_youden": 0.0,
+            "acc_at_deployed": 0.0,
+            "median_sweep": 0.0,
+            "oracle_rate": 0.025813
+          }
+        },
+        "lasvegas": {
+          "true_rate": 0.07673089439713619,
+          "n_finite_px": 589984,
+          "observed_rate_at_youden": 0.2285485708086999,
+          "observed_rate_at_deployed": 0.04947591799099636,
+          "raw_acc_at_youden_before_clipping": 0.03579,
+          "acc_left_unit_interval": false,
+          "median_sweep_thresholds_used": 76,
+          "analytic_standard_error": 0.000994,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.85134,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.17679,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.228549,
+            "acc_at_youden": 0.03579,
+            "acc_at_deployed": 0.11303,
+            "median_sweep": 0.087472,
+            "oracle_rate": 0.076731
+          }
+        }
+      }
+    },
+    "robust_z": {
+      "transform": "robust_z",
+      "source_calibration": {
+        "youden_cutoff": 2.0684,
+        "youden_percentile_of_train": 82.246,
+        "youden_tpr": 0.71837,
+        "youden_fpr": 0.16481,
+        "youden_slope": 0.55356,
+        "youden_amplification": 1.806,
+        "deployed_cutoff": 8.4618,
+        "deployed_tpr": 0.34568,
+        "deployed_fpr": 0.01746,
+        "deployed_slope": 0.32822,
+        "deployed_amplification": 3.047,
+        "single_city_slope": {
+          "paris": 0.76255,
+          "mumbai": 0.5379,
+          "aguasclaras": 0.38108,
+          "abudhabi": 0.43295,
+          "nantes": 0.6856,
+          "rennes": 0.75622,
+          "bercy": 0.45627,
+          "bordeaux": 0.49542,
+          "hongkong": 0.49641,
+          "pisa": 0.25415,
+          "saclay_e": 0.21224,
+          "beirut": 0.66506,
+          "beihai": 0.55323,
+          "cupertino": 0.77029
+        },
+        "single_city_slope_ratio_max_over_min": 3.629
+      },
+      "label_shift_assumption_check": {
+        "what_it_assumes": "P(score | class) identical in every scene, so tpr and fpr at a fixed cutoff are constants. Measured on the 10 test scenes at the Youden cutoff. USES TEST LABELS as a diagnostic; no estimate above was formed from them.",
+        "test_tpr_at_youden": {
+          "valencia": 0.53973,
+          "milano": 0.84291,
+          "montpellier": 0.80404,
+          "chongqing": 0.71792,
+          "rio": 0.68744,
+          "norcia": 0.36186,
+          "dubai": 0.52123,
+          "saclay_w": 0.17517,
+          "brasilia": 0.71099,
+          "lasvegas": 0.82297
+        },
+        "test_fpr_at_youden": {
+          "valencia": 0.17522,
+          "milano": 0.16619,
+          "montpellier": 0.15126,
+          "chongqing": 0.166,
+          "rio": 0.15632,
+          "norcia": 0.17133,
+          "dubai": 0.13102,
+          "saclay_w": 0.15226,
+          "brasilia": 0.1911,
+          "lasvegas": 0.12435
+        },
+        "train_pooled_tpr": 0.71837,
+        "train_pooled_fpr": 0.16481,
+        "test_fpr_span": [
+          0.12435,
+          0.1911
+        ],
+        "test_fpr_ratio_max_over_min": 1.54,
+        "test_tpr_span": [
+          0.17517,
+          0.84291
+        ]
+      },
+      "analytic_account_of_the_count_span": {
+        "truth_span_width": 0.094776,
+        "slope_at_youden": 0.55356,
+        "predicted_cc_span_slope_times_truth_span": 0.052464,
+        "measured_cc_span": 0.053278,
+        "ratio_measured_over_predicted": 1.0155,
+        "E012_regression_span_width": 0.01717,
+        "count_vs_truth_spearman_rho": 0.297,
+        "count_vs_truth_spearman_p": 0.4047,
+        "note": "The predicted span uses the slope alone and no test measurement. If the measured span exceeds it, the affine count model itself is wrong, which means the label shift assumption is violated rather than merely noisy."
+      },
+      "n_estimates_outside_unit_interval": 1,
+      "max_analytic_standard_error": 0.002209,
+      "results": {
+        "source_pooled_rate": {
+          "kind": "label-free",
+          "rate_mae": 0.03157,
+          "rate_span": [
+            0.022976,
+            0.022976
+          ],
+          "rate_span_width": 0.0,
+          "spearman_rho_vs_truth": null,
+          "spearman_p": null,
+          "spearman_undefined_because_constant": true,
+          "f1_mean": 0.22887,
+          "f1_std": 0.1421,
+          "pct_of_ceiling": 72.98,
+          "per_pair_f1": {
+            "valencia": 0.0328,
+            "milano": 0.24282,
+            "montpellier": 0.43082,
+            "chongqing": 0.26943,
+            "rio": 0.2998,
+            "norcia": 0.05656,
+            "dubai": 0.22507,
+            "saclay_w": 0.01865,
+            "brasilia": 0.2877,
+            "lasvegas": 0.42503
+          }
+        },
+        "cc_at_youden": {
+          "kind": "label-free",
+          "rate_mae": 0.137921,
+          "rate_span": [
+            0.152521,
+            0.205799
+          ],
+          "rate_span_width": 0.053278,
+          "spearman_rho_vs_truth": 0.297,
+          "spearman_p": 0.4047,
+          "spearman_undefined_because_constant": false,
+          "f1_mean": 0.23249,
+          "f1_std": 0.17379,
+          "pct_of_ceiling": 74.14,
+          "per_pair_f1": {
+            "valencia": 0.02647,
+            "milano": 0.07469,
+            "montpellier": 0.41456,
+            "chongqing": 0.37257,
+            "rio": 0.32125,
+            "norcia": 0.05116,
+            "dubai": 0.38457,
+            "saclay_w": 0.02439,
+            "brasilia": 0.15936,
+            "lasvegas": 0.49588
+          }
+        },
+        "acc_at_youden": {
+          "kind": "label-free",
+          "rate_mae": 0.025718,
+          "rate_span": [
+            0.0,
+            0.074042
+          ],
+          "rate_span_width": 0.074042,
+          "spearman_rho_vs_truth": 0.297,
+          "spearman_p": 0.4047,
+          "spearman_undefined_because_constant": false,
+          "f1_mean": 0.24825,
+          "f1_std": 0.18896,
+          "pct_of_ceiling": 79.16,
+          "per_pair_f1": {
+            "valencia": 0.03224,
+            "milano": 0.27043,
+            "montpellier": 0.59297,
+            "chongqing": 0.41508,
+            "rio": 0.34298,
+            "norcia": 0.05979,
+            "dubai": 0.09881,
+            "saclay_w": 0.0,
+            "brasilia": 0.23586,
+            "lasvegas": 0.43435
+          }
+        },
+        "acc_at_deployed": {
+          "kind": "label-free",
+          "rate_mae": 0.027144,
+          "rate_span": [
+            0.0,
+            0.108398
+          ],
+          "rate_span_width": 0.108398,
+          "spearman_rho_vs_truth": 0.4849,
+          "spearman_p": 0.15549,
+          "spearman_undefined_because_constant": false,
+          "f1_mean": 0.20679,
+          "f1_std": 0.23486,
+          "pct_of_ceiling": 65.94,
+          "per_pair_f1": {
+            "valencia": 0.0,
+            "milano": 0.26675,
+            "montpellier": 0.58899,
+            "chongqing": 0.34361,
+            "rio": 0.2494,
+            "norcia": 0.00163,
+            "dubai": 0.0,
+            "saclay_w": 0.0,
+            "brasilia": 0.00038,
+            "lasvegas": 0.61713
+          }
+        },
+        "median_sweep": {
+          "kind": "label-free",
+          "rate_mae": 0.02466,
+          "rate_span": [
+            0.003564,
+            0.065474
+          ],
+          "rate_span_width": 0.06191,
+          "spearman_rho_vs_truth": 0.3212,
+          "spearman_p": 0.36547,
+          "spearman_undefined_because_constant": false,
+          "f1_mean": 0.26659,
+          "f1_std": 0.18258,
+          "pct_of_ceiling": 85.01,
+          "per_pair_f1": {
+            "valencia": 0.03701,
+            "milano": 0.25392,
+            "montpellier": 0.58995,
+            "chongqing": 0.406,
+            "rio": 0.34439,
+            "norcia": 0.05435,
+            "dubai": 0.23082,
+            "saclay_w": 0.0167,
+            "brasilia": 0.262,
+            "lasvegas": 0.4707
+          }
+        },
+        "oracle_rate": {
+          "kind": "ORACLE",
+          "rate_mae": 0.0,
+          "rate_span": [
+            0.004445,
+            0.09922
+          ],
+          "rate_span_width": 0.094775,
+          "spearman_rho_vs_truth": 1.0,
+          "spearman_p": 0.0,
+          "spearman_undefined_because_constant": false,
+          "f1_mean": 0.3079,
+          "f1_std": 0.21385,
+          "pct_of_ceiling": 98.18,
+          "per_pair_f1": {
+            "valencia": 0.01135,
+            "milano": 0.27119,
+            "montpellier": 0.59041,
+            "chongqing": 0.41305,
+            "rio": 0.36555,
+            "norcia": 0.06196,
+            "dubai": 0.40124,
+            "saclay_w": 0.01994,
+            "brasilia": 0.28811,
+            "lasvegas": 0.65624
+          }
+        }
+      },
+      "per_city": {
+        "valencia": {
+          "true_rate": 0.004444791016843418,
+          "n_finite_px": 218008,
+          "observed_rate_at_youden": 0.17684213423360612,
+          "observed_rate_at_deployed": 0.009843675461450955,
+          "raw_acc_at_youden_before_clipping": 0.02173,
+          "acc_left_unit_interval": false,
+          "median_sweep_thresholds_used": 77,
+          "analytic_standard_error": 0.001443,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.53973,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.17522,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.176842,
+            "acc_at_youden": 0.021732,
+            "acc_at_deployed": 0.0,
+            "median_sweep": 0.028527,
+            "oracle_rate": 0.004445
+          }
+        },
+        "milano": {
+          "true_rate": 0.007954358620236099,
+          "n_finite_px": 304110,
+          "observed_rate_at_youden": 0.17157278616290159,
+          "observed_rate_at_deployed": 0.02219591595146493,
+          "raw_acc_at_youden_before_clipping": 0.01221,
+          "acc_left_unit_interval": false,
+          "median_sweep_thresholds_used": 77,
+          "analytic_standard_error": 0.001219,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.84291,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.16619,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.171573,
+            "acc_at_youden": 0.012213,
+            "acc_at_deployed": 0.014434,
+            "median_sweep": 0.01971,
+            "oracle_rate": 0.007954
+          }
+        },
+        "montpellier": {
+          "true_rate": 0.06794499443073816,
+          "n_finite_px": 192126,
+          "observed_rate_at_youden": 0.19561641839209684,
+          "observed_rate_at_deployed": 0.04055151306954811,
+          "raw_acc_at_youden_before_clipping": 0.05565,
+          "acc_left_unit_interval": false,
+          "median_sweep_thresholds_used": 77,
+          "analytic_standard_error": 0.001549,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.80404,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.15126,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.195616,
+            "acc_at_youden": 0.055647,
+            "acc_at_deployed": 0.070358,
+            "median_sweep": 0.0512,
+            "oracle_rate": 0.067945
+          }
+        },
+        "chongqing": {
+          "true_rate": 0.0721117042707494,
+          "n_finite_px": 397120,
+          "observed_rate_at_youden": 0.20579925463336018,
+          "observed_rate_at_deployed": 0.029706385979049153,
+          "raw_acc_at_youden_before_clipping": 0.07404,
+          "acc_left_unit_interval": false,
+          "median_sweep_thresholds_used": 77,
+          "analytic_standard_error": 0.001082,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.71792,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.166,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.205799,
+            "acc_at_youden": 0.074042,
+            "acc_at_deployed": 0.037316,
+            "median_sweep": 0.065474,
+            "oracle_rate": 0.072112
+          }
+        },
+        "rio": {
+          "true_rate": 0.05687002088071393,
+          "n_finite_px": 150378,
+          "observed_rate_at_youden": 0.18652329463086356,
+          "observed_rate_at_deployed": 0.022350343800289937,
+          "raw_acc_at_youden_before_clipping": 0.03922,
+          "acc_left_unit_interval": false,
+          "median_sweep_thresholds_used": 77,
+          "analytic_standard_error": 0.001744,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.68744,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.15632,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.186523,
+            "acc_at_youden": 0.039221,
+            "acc_at_deployed": 0.014904,
+            "median_sweep": 0.039958,
+            "oracle_rate": 0.05687
+          }
+        },
+        "norcia": {
+          "true_rate": 0.013224120278062187,
+          "n_finite_px": 92785,
+          "observed_rate_at_youden": 0.17385353235975642,
+          "observed_rate_at_deployed": 0.0013364229131863988,
+          "raw_acc_at_youden_before_clipping": 0.01633,
+          "acc_left_unit_interval": false,
+          "median_sweep_thresholds_used": 77,
+          "analytic_standard_error": 0.002209,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.36186,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.17133,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.173854,
+            "acc_at_youden": 0.016333,
+            "acc_at_deployed": 0.0,
+            "median_sweep": 0.02563,
+            "oracle_rate": 0.013224
+          }
+        },
+        "dubai": {
+          "true_rate": 0.09922032295665925,
+          "n_finite_px": 490716,
+          "observed_rate_at_youden": 0.16973361373992288,
+          "observed_rate_at_deployed": 0.015571124642359328,
+          "raw_acc_at_youden_before_clipping": 0.00889,
+          "acc_left_unit_interval": false,
+          "median_sweep_thresholds_used": 77,
+          "analytic_standard_error": 0.000959,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.52123,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.13102,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.169734,
+            "acc_at_youden": 0.00889,
+            "acc_at_deployed": 0.0,
+            "median_sweep": 0.023732,
+            "oracle_rate": 0.09922
+          }
+        },
+        "saclay_w": {
+          "true_rate": 0.011414091785857262,
+          "n_finite_px": 439632,
+          "observed_rate_at_youden": 0.1525207446227754,
+          "observed_rate_at_deployed": 0.0010963715107180552,
+          "raw_acc_at_youden_before_clipping": -0.0222,
+          "acc_left_unit_interval": true,
+          "median_sweep_thresholds_used": 77,
+          "analytic_standard_error": 0.001011,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.17517,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.15226,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.152521,
+            "acc_at_youden": 0.0,
+            "acc_at_deployed": 0.0,
+            "median_sweep": 0.003564,
+            "oracle_rate": 0.011414
+          }
+        },
+        "brasilia": {
+          "true_rate": 0.02581286901027689,
+          "n_finite_px": 203077,
+          "observed_rate_at_youden": 0.2045184831369382,
+          "observed_rate_at_deployed": 0.009390526746012597,
+          "raw_acc_at_youden_before_clipping": 0.07173,
+          "acc_left_unit_interval": false,
+          "median_sweep_thresholds_used": 77,
+          "analytic_standard_error": 0.001512,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.71099,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.1911,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.204518,
+            "acc_at_youden": 0.071729,
+            "acc_at_deployed": 0.0,
+            "median_sweep": 0.050637,
+            "oracle_rate": 0.025813
+          }
+        },
+        "lasvegas": {
+          "true_rate": 0.07673089439713619,
+          "n_finite_px": 589984,
+          "observed_rate_at_youden": 0.17795567337419319,
+          "observed_rate_at_deployed": 0.05303703151271899,
+          "raw_acc_at_youden_before_clipping": 0.02374,
+          "acc_left_unit_interval": false,
+          "median_sweep_thresholds_used": 77,
+          "analytic_standard_error": 0.000877,
+          "test_tpr_at_youden_DIAGNOSTIC": 0.82297,
+          "test_fpr_at_youden_DIAGNOSTIC": 0.12435,
+          "estimates": {
+            "source_pooled_rate": 0.022976,
+            "cc_at_youden": 0.177956,
+            "acc_at_youden": 0.023744,
+            "acc_at_deployed": 0.108398,
+            "median_sweep": 0.026834,
+            "oracle_rate": 0.076731
+          }
+        }
+      }
+    }
+  },
+  "comparison_to_E012": {
+    "source": "artifacts/12_a3_adaptive_record.json",
+    "regression_spearman_rho": 0.5515,
+    "regression_rate_span": [
+      0.00843,
+      0.0256
+    ],
+    "truth_rate_span": [
+      0.00444,
+      0.09922
+    ],
+    "f1_fixed_train_percentile": 0.23708,
+    "f1_predicted_rate": 0.21384,
+    "f1_oracle_rate": 0.3079,
+    "f1_ceiling_oracle_bestf1": 0.3136,
+    "regression_rate_mae": 0.030477
+  },
+  "seconds": 3.3
+}

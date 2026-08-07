@@ -1,0 +1,322 @@
+{
+  "notebook": "00_data_landscape.ipynb",
+  "data_provenance": "real",
+  "oscd": {
+    "train_pairs": 14,
+    "test_pairs": 10,
+    "total_pairs": 24,
+    "n_bands": 13,
+    "bands": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B8A",
+      "B09",
+      "B10",
+      "B11",
+      "B12"
+    ],
+    "rgb_bands": [
+      "B04",
+      "B03",
+      "B02"
+    ],
+    "size_on_disk": "1.3 GB",
+    "native_distinct_resolutions": 3,
+    "native_sizes": [
+      [
+        131,
+        133
+      ],
+      [
+        393,
+        399
+      ],
+      [
+        785,
+        799
+      ]
+    ],
+    "rectified_has_crs": false,
+    "native_has_crs": true,
+    "torchgeo_reads": "imgs_N_rect (georeferencing absent)",
+    "overall_changed_pct": 3.2184,
+    "imbalance_one_in": 31.1,
+    "per_pair_changed_pct_min": 0.2878,
+    "per_pair_changed_pct_max": 9.922,
+    "distinct_pair_sizes": 23,
+    "value_dtype_on_disk": "uint16",
+    "values_normalised": false,
+    "split_shift": {
+      "train_pooled_changed_pct": 2.2976,
+      "test_pooled_changed_pct": 5.1683,
+      "test_over_train_density_ratio": 2.249,
+      "train_max_pair_pct": 3.7614,
+      "n_test_pairs_above_train_max": 5,
+      "test_pair_pcts_above_train_max": [
+        5.687,
+        6.7945,
+        7.2112,
+        7.6731,
+        9.922
+      ]
+    }
+  },
+  "levircd": {
+    "measured_download_bytes": 2464414233,
+    "ready": true,
+    "split_counts": {
+      "train": 445,
+      "val": 64,
+      "test": 128
+    },
+    "size_on_disk": "4.9 GB"
+  },
+  "per_pair_stats": [
+    {
+      "split": "train",
+      "index": 0,
+      "city": "paris",
+      "height": 408,
+      "width": 390,
+      "pixels": 159120,
+      "changed": 458,
+      "changed_pct": 0.287833081950729
+    },
+    {
+      "split": "train",
+      "index": 1,
+      "city": "mumbai",
+      "height": 858,
+      "width": 557,
+      "pixels": 477906,
+      "changed": 12244,
+      "changed_pct": 2.5620101024050754
+    },
+    {
+      "split": "train",
+      "index": 2,
+      "city": "aguasclaras",
+      "height": 471,
+      "width": 525,
+      "pixels": 247275,
+      "changed": 4614,
+      "changed_pct": 1.8659387321807703
+    },
+    {
+      "split": "train",
+      "index": 3,
+      "city": "abudhabi",
+      "height": 799,
+      "width": 785,
+      "pixels": 627215,
+      "changed": 23592,
+      "changed_pct": 3.761389635133088
+    },
+    {
+      "split": "train",
+      "index": 4,
+      "city": "nantes",
+      "height": 522,
+      "width": 582,
+      "pixels": 303804,
+      "changed": 3449,
+      "changed_pct": 1.1352714249976958
+    },
+    {
+      "split": "train",
+      "index": 5,
+      "city": "rennes",
+      "height": 339,
+      "width": 563,
+      "pixels": 190857,
+      "changed": 4932,
+      "changed_pct": 2.5841336707587357
+    },
+    {
+      "split": "train",
+      "index": 6,
+      "city": "bercy",
+      "height": 395,
+      "width": 360,
+      "pixels": 142200,
+      "changed": 1046,
+      "changed_pct": 0.7355836849507735
+    },
+    {
+      "split": "train",
+      "index": 7,
+      "city": "bordeaux",
+      "height": 517,
+      "width": 461,
+      "pixels": 238337,
+      "changed": 2380,
+      "changed_pct": 0.9985860357393103
+    },
+    {
+      "split": "train",
+      "index": 8,
+      "city": "hongkong",
+      "height": 695,
+      "width": 540,
+      "pixels": 375300,
+      "changed": 13379,
+      "changed_pct": 3.564881428190781
+    },
+    {
+      "split": "train",
+      "index": 9,
+      "city": "pisa",
+      "height": 776,
+      "width": 718,
+      "pixels": 557168,
+      "changed": 9130,
+      "changed_pct": 1.6386439996554
+    },
+    {
+      "split": "train",
+      "index": 10,
+      "city": "saclay_e",
+      "height": 639,
+      "width": 688,
+      "pixels": 439632,
+      "changed": 4346,
+      "changed_pct": 0.9885540633984787
+    },
+    {
+      "split": "train",
+      "index": 11,
+      "city": "beirut",
+      "height": 1180,
+      "width": 1070,
+      "pixels": 1262600,
+      "changed": 33918,
+      "changed_pct": 2.6863614763187074
+    },
+    {
+      "split": "train",
+      "index": 12,
+      "city": "beihai",
+      "height": 902,
+      "width": 772,
+      "pixels": 696344,
+      "changed": 17318,
+      "changed_pct": 2.4869891892512896
+    },
+    {
+      "split": "train",
+      "index": 13,
+      "city": "cupertino",
+      "height": 1015,
+      "width": 788,
+      "pixels": 799820,
+      "changed": 18942,
+      "changed_pct": 2.36828286364432
+    },
+    {
+      "split": "test",
+      "index": 0,
+      "city": "valencia",
+      "height": 458,
+      "width": 476,
+      "pixels": 218008,
+      "changed": 969,
+      "changed_pct": 0.44447910168434185
+    },
+    {
+      "split": "test",
+      "index": 1,
+      "city": "milano",
+      "height": 545,
+      "width": 558,
+      "pixels": 304110,
+      "changed": 2419,
+      "changed_pct": 0.7954358620236098
+    },
+    {
+      "split": "test",
+      "index": 2,
+      "city": "montpellier",
+      "height": 426,
+      "width": 451,
+      "pixels": 192126,
+      "changed": 13054,
+      "changed_pct": 6.794499443073816
+    },
+    {
+      "split": "test",
+      "index": 3,
+      "city": "chongqing",
+      "height": 730,
+      "width": 544,
+      "pixels": 397120,
+      "changed": 28637,
+      "changed_pct": 7.21117042707494
+    },
+    {
+      "split": "test",
+      "index": 4,
+      "city": "rio",
+      "height": 353,
+      "width": 426,
+      "pixels": 150378,
+      "changed": 8552,
+      "changed_pct": 5.687002088071393
+    },
+    {
+      "split": "test",
+      "index": 5,
+      "city": "norcia",
+      "height": 241,
+      "width": 385,
+      "pixels": 92785,
+      "changed": 1227,
+      "changed_pct": 1.3224120278062186
+    },
+    {
+      "split": "test",
+      "index": 6,
+      "city": "dubai",
+      "height": 774,
+      "width": 634,
+      "pixels": 490716,
+      "changed": 48689,
+      "changed_pct": 9.922032295665925
+    },
+    {
+      "split": "test",
+      "index": 7,
+      "city": "saclay_w",
+      "height": 639,
+      "width": 688,
+      "pixels": 439632,
+      "changed": 5018,
+      "changed_pct": 1.1414091785857263
+    },
+    {
+      "split": "test",
+      "index": 8,
+      "city": "brasilia",
+      "height": 433,
+      "width": 469,
+      "pixels": 203077,
+      "changed": 5242,
+      "changed_pct": 2.581286901027689
+    },
+    {
+      "split": "test",
+      "index": 9,
+      "city": "lasvegas",
+      "height": 824,
+      "width": 716,
+      "pixels": 589984,
+      "changed": 45270,
+      "changed_pct": 7.673089439713619
+    }
+  ]
+}

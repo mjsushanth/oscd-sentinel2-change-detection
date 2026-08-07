@@ -1,0 +1,115 @@
+{
+ "script": "scripts/run_r5_auc.py",
+ "read_across_id": "R5",
+ "date_utc": "2026-07-29T04:55:42Z",
+ "question": "The learned arm recorded F1 only. How much of its advantage over the classical floor is a better score (AUC) versus a better threshold?",
+ "provenance": {
+  "weights": "artifacts/05_siamese_unet_best.pt (notebook 05, seed 0, 13 bands)",
+  "normaliser": "statistics loaded from the checkpoint, NOT refitted",
+  "threshold": 0.825,
+  "correctness_gate": "per-city F1 reproduced against artifacts/05_learned_record.json",
+  "max_f1_deviation": 4.6e-05,
+  "gate_tolerance": 0.001,
+  "gate_passed": true,
+  "metric_type": "PIXEL-counting, whole-image, stitched from overlapping tiles"
+ },
+ "per_city": [
+  {
+   "city": "valencia",
+   "f1_recomputed": 0.00987,
+   "f1_recorded": 0.0099,
+   "f1_deviation": 3.4e-05,
+   "iou": 0.00496,
+   "auc": 0.5688
+  },
+  {
+   "city": "milano",
+   "f1_recomputed": 0.36989,
+   "f1_recorded": 0.3699,
+   "f1_deviation": 1e-05,
+   "iou": 0.22691,
+   "auc": 0.94167
+  },
+  {
+   "city": "montpellier",
+   "f1_recomputed": 0.68978,
+   "f1_recorded": 0.6898,
+   "f1_deviation": 2.1e-05,
+   "iou": 0.52646,
+   "auc": 0.94672
+  },
+  {
+   "city": "chongqing",
+   "f1_recomputed": 0.25179,
+   "f1_recorded": 0.2518,
+   "f1_deviation": 5e-06,
+   "iou": 0.14403,
+   "auc": 0.8437
+  },
+  {
+   "city": "rio",
+   "f1_recomputed": 0.45999,
+   "f1_recorded": 0.46,
+   "f1_deviation": 6e-06,
+   "iou": 0.2987,
+   "auc": 0.91688
+  },
+  {
+   "city": "norcia",
+   "f1_recomputed": 0.10184,
+   "f1_recorded": 0.1018,
+   "f1_deviation": 4.1e-05,
+   "iou": 0.05365,
+   "auc": 0.74629
+  },
+  {
+   "city": "dubai",
+   "f1_recomputed": 0.48594,
+   "f1_recorded": 0.4859,
+   "f1_deviation": 4.3e-05,
+   "iou": 0.32095,
+   "auc": 0.84629
+  },
+  {
+   "city": "saclay_w",
+   "f1_recomputed": 0.08371,
+   "f1_recorded": 0.0837,
+   "f1_deviation": 8e-06,
+   "iou": 0.04368,
+   "auc": 0.89516
+  },
+  {
+   "city": "brasilia",
+   "f1_recomputed": 0.47045,
+   "f1_recorded": 0.4704,
+   "f1_deviation": 4.6e-05,
+   "iou": 0.30757,
+   "auc": 0.82784
+  },
+  {
+   "city": "lasvegas",
+   "f1_recomputed": 0.653,
+   "f1_recorded": 0.653,
+   "f1_deviation": 0.0,
+   "iou": 0.48478,
+   "auc": 0.94129
+  }
+ ],
+ "learned_auc": {
+  "mean": 0.84746,
+  "std": 0.11087,
+  "min": 0.5688,
+  "max": 0.94672
+ },
+ "comparison": {
+  "classical_scorer": "absdiff_corrected",
+  "classical_test_auc_mean": 0.80863,
+  "classical_test_f1_mean": 0.2371,
+  "learned_test_auc_mean": 0.84746,
+  "learned_test_f1_mean": 0.35763,
+  "auc_ratio_learned_over_classical": 1.04803,
+  "f1_ratio_learned_over_classical": 1.50833
+ },
+ "caveat": "This is the single-seed notebook 05 model (13 bands), not the 4-seed 10-band arm that supplies the 1.82x headline. The comparison here is to notebook 05's own 1.51x.",
+ "seconds": 1.7
+}

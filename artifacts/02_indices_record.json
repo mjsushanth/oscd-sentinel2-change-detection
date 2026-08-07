@@ -1,0 +1,188 @@
+{
+  "notebook": "02_spectral_indices.ipynb",
+  "data_provenance": "real",
+  "city": "hongkong",
+  "formula_provenance": {
+    "NDVI": "VERIFIED (indexdatabase.de id=58, Sentinel Hub id_58.js)",
+    "NDWI": "UNVERIFIED attribution (commonly McFeeters, 1996); formula is standard",
+    "MNDWI": "UNVERIFIED attribution (commonly Xu, 2006); formula is standard",
+    "NDBI": "UNVERIFIED attribution (commonly Zha et al., 2003); formula is standard",
+    "NBR": "VERIFIED (Sentinel Hub id_53.js)",
+    "BSI": "UNVERIFIED attribution (commonly Rikimaru et al., 2002). NOTE: the BSI formula varies between publications; this specific variant is what is computed here."
+  },
+  "computed_on_grid": "rectified 10 m (_rect), forced because 4 of 6 indices mix resolutions",
+  "index_ranges_real_scene": {
+    "NDVI": {
+      "min": -0.244,
+      "max": 0.78149,
+      "mean": 0.28097,
+      "nan_pixels": 0
+    },
+    "NDWI": {
+      "min": -0.64956,
+      "max": 0.41096,
+      "mean": -0.17009,
+      "nan_pixels": 0
+    },
+    "MNDWI": {
+      "min": -0.5618,
+      "max": 0.72268,
+      "mean": -0.00884,
+      "nan_pixels": 0
+    },
+    "NDBI": {
+      "min": -0.70492,
+      "max": 0.5439,
+      "mean": -0.17968,
+      "nan_pixels": 0
+    },
+    "NBR": {
+      "min": -0.49549,
+      "max": 0.88733,
+      "mean": 0.43163,
+      "nan_pixels": 0
+    },
+    "BSI": {
+      "min": -0.45035,
+      "max": 0.28139,
+      "mean": -0.19388,
+      "nan_pixels": 0
+    }
+  },
+  "cluster_index_values": {
+    "water": {
+      "NDVI": -0.0756,
+      "NDWI": 0.2384,
+      "MNDWI": 0.4417,
+      "NDBI": -0.2273,
+      "NBR": 0.4139,
+      "BSI": -0.2514
+    },
+    "mixed / unclear": {
+      "NDVI": 0.1908,
+      "NDWI": -0.1368,
+      "MNDWI": -0.1221,
+      "NDBI": -0.015,
+      "NBR": 0.1995,
+      "BSI": -0.062
+    },
+    "built-up / bare": {
+      "NDVI": 0.1702,
+      "NDWI": -0.1772,
+      "MNDWI": -0.2228,
+      "NDBI": 0.0476,
+      "NBR": 0.1124,
+      "BSI": 0.022
+    },
+    "dense vegetation": {
+      "NDVI": 0.5227,
+      "NDWI": -0.3964,
+      "MNDWI": -0.1673,
+      "NDBI": -0.2454,
+      "NBR": 0.5753,
+      "BSI": -0.2433
+    }
+  },
+  "validation_verdicts": {
+    "NDVI": {
+      "verdict": "PASS",
+      "lowest_expected_high": 0.5227,
+      "highest_expected_low": 0.1702,
+      "margin": 0.3525,
+      "highs_tested": [
+        "dense vegetation"
+      ],
+      "lows_tested": [
+        "water",
+        "built-up / bare"
+      ]
+    },
+    "NDWI": {
+      "verdict": "PASS",
+      "lowest_expected_high": 0.2384,
+      "highest_expected_low": -0.1772,
+      "margin": 0.4156,
+      "highs_tested": [
+        "water"
+      ],
+      "lows_tested": [
+        "dense vegetation",
+        "built-up / bare"
+      ]
+    },
+    "MNDWI": {
+      "verdict": "PASS",
+      "lowest_expected_high": 0.4417,
+      "highest_expected_low": -0.1673,
+      "margin": 0.609,
+      "highs_tested": [
+        "water"
+      ],
+      "lows_tested": [
+        "built-up / bare",
+        "dense vegetation"
+      ]
+    },
+    "NDBI": {
+      "verdict": "PASS",
+      "lowest_expected_high": 0.0476,
+      "highest_expected_low": -0.2273,
+      "margin": 0.2748,
+      "highs_tested": [
+        "built-up / bare"
+      ],
+      "lows_tested": [
+        "dense vegetation",
+        "water"
+      ]
+    },
+    "NBR": {
+      "verdict": "PASS",
+      "lowest_expected_high": 0.5753,
+      "highest_expected_low": 0.4139,
+      "margin": 0.1614,
+      "highs_tested": [
+        "dense vegetation"
+      ],
+      "lows_tested": [
+        "built-up / bare",
+        "water"
+      ]
+    },
+    "BSI": {
+      "verdict": "PASS",
+      "lowest_expected_high": 0.022,
+      "highest_expected_low": -0.2433,
+      "margin": 0.2653,
+      "highs_tested": [
+        "built-up / bare"
+      ],
+      "lows_tested": [
+        "dense vegetation",
+        "water"
+      ]
+    }
+  },
+  "validation_summary": {
+    "pass": 6,
+    "fail": 0,
+    "untestable": 0
+  },
+  "resolution_cost_experiment": {
+    "index": "NDBI",
+    "option_a": "upsample B11 20m -> 10m (OSCD _rect), NDBI at 10m",
+    "option_b": "downsample B08 10m -> 20m by 2x2 block mean, NDBI at 20m",
+    "compared_on": "common 20 m grid (347, 270)",
+    "mean_abs_difference": 0.009193,
+    "median_abs_difference": 0.004928,
+    "p90_abs_difference": 0.022063,
+    "p99_abs_difference": 0.062846,
+    "max_abs_difference": 0.25861,
+    "ndbi_span_on_scene": 1.03937,
+    "mean_disagreement_pct_of_span": 0.884,
+    "edge_error": 0.025673,
+    "flat_error": 0.007362,
+    "edge_to_flat_ratio": 3.487,
+    "conclusion": "Resampling disagreement is small on average but concentrates at high-gradient pixels -- i.e. exactly at the building edges where change detection operates."
+  }
+}

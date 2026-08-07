@@ -1,0 +1,119 @@
+<svg viewBox="0 0 1000 760" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1000" height="760" fill="#ffffff"/>
+  <text x="500" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1F3864">RemSense GeoInt Research — the whole project on one page</text>
+  <text x="500" y="56" text-anchor="middle" font-size="12" fill="#555">Bitemporal change detection on Sentinel-2. Read docs/00_START_HERE.md first.</text>
+
+  <!-- The task -->
+  <rect x="30" y="76" width="940" height="112" rx="6" fill="#EAF0FA" stroke="#2E5496"/>
+  <text x="46" y="98" font-size="13" font-weight="bold" fill="#1F3864">THE TASK</text>
+  <text x="46" y="118" font-size="12" fill="#222">Two pictures of the same city, years apart. Which pixels changed?</text>
+  <g font-family="monospace" font-size="11" fill="#333">
+    <text x="120" y="142">+---------+          +---------+          +---------+</text>
+    <text x="120" y="156">| . . . . |   -->    | . . # #  |   ==>   | . . X X |</text>
+    <text x="120" y="170">| . . . . |          | . . # #  |         | . . X X |</text>
+    <text x="120" y="184">+---------+          +---------+          +---------+</text>
+    <text x="600" y="150">2016 (empty land)</text>
+    <text x="600" y="166">2018 (new building)</text>
+    <text x="600" y="182">answer: "changed"</text>
+  </g>
+
+  <!-- The hard part -->
+  <rect x="30" y="200" width="465" height="128" rx="6" fill="#FFF2CC" stroke="#BF8F00"/>
+  <text x="46" y="222" font-size="13" font-weight="bold" fill="#7F6000">THE HARD PART (not the algorithm)</text>
+  <text x="46" y="244" font-size="11.5" fill="#222">The two images differ for reasons that are not change:</text>
+  <text x="46" y="262" font-size="11.5" fill="#222">sun angle · season · haze · cloud · sensor geometry</text>
+  <text x="46" y="286" font-size="12" font-weight="bold" fill="#7F6000">| T2 − T1 | = real change + nuisance</text>
+  <text x="46" y="306" font-size="11.5" fill="#222">Measured nuisance: <tspan font-weight="bold">−654 to +609 DN</tspan>. On 2 of 14 pairs</text>
+  <text x="46" y="322" font-size="11.5" fill="#222">that is <tspan font-weight="bold">as large as the signal itself</tspan>.</text>
+
+  <!-- The fixes -->
+  <rect x="505" y="200" width="465" height="128" rx="6" fill="#E2EFDA" stroke="#375623"/>
+  <text x="521" y="222" font-size="13" font-weight="bold" fill="#375623">TWO FIXES, BOTH LABEL-FREE</text>
+  <text x="521" y="244" font-size="11.5" fill="#222">1. Subtract the per-band median offset between dates.</text>
+  <text x="521" y="260" font-size="11.5" fill="#222">   Needs no labels: change is only 3.22% of pixels, so the</text>
+  <text x="521" y="276" font-size="11.5" fill="#222">   all-pixel median ≈ the unchanged median (23 DN apart).</text>
+  <text x="521" y="296" font-size="11.5" fill="#222">2. Use all 13 bands (Pythagoras), not one.</text>
+  <text x="521" y="318" font-size="12" font-weight="bold" fill="#375623">Detector quality: AUC 0.660 → 0.830</text>
+
+  <!-- Pipeline -->
+  <text x="46" y="362" font-size="13" font-weight="bold" fill="#1F3864">THE PIPELINE (notebooks, in order)</text>
+  <g>
+    <rect x="30" y="374" width="128" height="62" rx="4" fill="#DEEBF7" stroke="#2E5496"/>
+    <text x="94" y="394" text-anchor="middle" font-size="10.5" font-weight="bold">00 smoke</text>
+    <text x="94" y="410" text-anchor="middle" font-size="9.5">env works?</text>
+    <text x="94" y="424" text-anchor="middle" font-size="9.5">3 traps shown</text>
+
+    <rect x="168" y="374" width="128" height="62" rx="4" fill="#DEEBF7" stroke="#2E5496"/>
+    <text x="232" y="394" text-anchor="middle" font-size="10.5" font-weight="bold">00 landscape</text>
+    <text x="232" y="410" text-anchor="middle" font-size="9.5">what is in it?</text>
+    <text x="232" y="424" text-anchor="middle" font-size="9.5">3.22% changed</text>
+
+    <rect x="306" y="374" width="128" height="62" rx="4" fill="#DEEBF7" stroke="#2E5496"/>
+    <text x="370" y="394" text-anchor="middle" font-size="10.5" font-weight="bold">01 foundations</text>
+    <text x="370" y="410" text-anchor="middle" font-size="9.5">what a pixel IS</text>
+    <text x="370" y="424" text-anchor="middle" font-size="9.5">13 bands, GSD</text>
+
+    <rect x="444" y="374" width="128" height="62" rx="4" fill="#DEEBF7" stroke="#2E5496"/>
+    <text x="508" y="394" text-anchor="middle" font-size="10.5" font-weight="bold">02 indices</text>
+    <text x="508" y="410" text-anchor="middle" font-size="9.5">NDVI, NDWI...</text>
+    <text x="508" y="424" text-anchor="middle" font-size="9.5">6/6 validated</text>
+
+    <rect x="582" y="374" width="128" height="62" rx="4" fill="#FCE4D6" stroke="#C55A11" stroke-width="2"/>
+    <text x="646" y="392" text-anchor="middle" font-size="10.5" font-weight="bold">03 EDA</text>
+    <text x="646" y="406" text-anchor="middle" font-size="9" font-weight="bold" fill="#C55A11">MOST IMPORTANT</text>
+    <text x="646" y="420" text-anchor="middle" font-size="9.5">is there signal?</text>
+    <text x="646" y="432" text-anchor="middle" font-size="9.5">n = 1,192 objects</text>
+
+    <rect x="720" y="374" width="120" height="62" rx="4" fill="#DEEBF7" stroke="#2E5496"/>
+    <text x="780" y="394" text-anchor="middle" font-size="10.5" font-weight="bold">04 baselines</text>
+    <text x="780" y="410" text-anchor="middle" font-size="9.5">metrics by hand</text>
+    <text x="780" y="424" text-anchor="middle" font-size="9.5">floor F1 0.237</text>
+
+    <rect x="850" y="374" width="120" height="62" rx="4" fill="#DEEBF7" stroke="#2E5496"/>
+    <text x="910" y="394" text-anchor="middle" font-size="10.5" font-weight="bold">05 learned</text>
+    <text x="910" y="410" text-anchor="middle" font-size="9.5">Siamese U-Net</text>
+    <text x="910" y="424" text-anchor="middle" font-size="9.5">F1 0.432</text>
+  </g>
+  <g stroke="#2E5496" stroke-width="1.5" fill="none">
+    <path d="M158 405 L166 405" marker-end="url(#a)"/>
+    <path d="M296 405 L304 405" marker-end="url(#a)"/>
+    <path d="M434 405 L442 405" marker-end="url(#a)"/>
+    <path d="M572 405 L580 405" marker-end="url(#a)"/>
+    <path d="M710 405 L718 405" marker-end="url(#a)"/>
+    <path d="M840 405 L848 405" marker-end="url(#a)"/>
+  </g>
+  <defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#2E5496"/></marker></defs>
+
+  <!-- Results -->
+  <rect x="30" y="456" width="465" height="150" rx="6" fill="#F2F2F2" stroke="#808080"/>
+  <text x="46" y="478" font-size="13" font-weight="bold" fill="#1F3864">RESULTS (10 held-out cities)</text>
+  <g font-size="11.5">
+    <text x="46" y="500" font-weight="bold">detector</text><text x="300" y="500" font-weight="bold">F1</text><text x="390" y="500" font-weight="bold">IoU</text>
+    <line x1="46" y1="506" x2="480" y2="506" stroke="#aaa"/>
+    <text x="46" y="524">classical (offset-corrected diff)</text><text x="300" y="524">0.237</text><text x="390" y="524">0.143</text>
+    <text x="46" y="542">Siamese U-Net, 13 bands</text><text x="300" y="542">0.379</text><text x="390" y="542">0.257</text>
+    <text x="46" y="560" font-weight="bold">Siamese U-Net, 10 surface bands</text><text x="300" y="560" font-weight="bold">0.432</text><text x="390" y="560" font-weight="bold">0.302</text>
+  </g>
+  <text x="46" y="584" font-size="11" fill="#C00000" font-weight="bold">Both are WEAK in absolute terms.</text>
+  <text x="46" y="599" font-size="10.5" fill="#555">IoU 0.30 = predicted and true regions overlap on under 1/3 of their union.</text>
+
+  <!-- Findings -->
+  <rect x="505" y="456" width="465" height="150" rx="6" fill="#F2F2F2" stroke="#808080"/>
+  <text x="521" y="478" font-size="13" font-weight="bold" fill="#1F3864">THE 4 FINDINGS THAT MATTERED</text>
+  <text x="521" y="498" font-size="11" fill="#222">1. Nuisance ≈ signal. Correcting it needs no labels.</text>
+  <text x="521" y="516" font-size="11" fill="#222">2. Thresholding alone costs <tspan font-weight="bold">24.2%</tspan> of achievable F1.</text>
+  <text x="521" y="534" font-size="11" fill="#222">3. Effective n = <tspan font-weight="bold">1,192 objects</tspan>, not 309,000 pixels</text>
+  <text x="536" y="550" font-size="11" fill="#222">(autocorrelation lift 24–270x) — predicted the overfit.</text>
+  <text x="521" y="568" font-size="11" fill="#222">4. Score quality ≠ threshold quality. One city scored</text>
+  <text x="536" y="584" font-size="11" fill="#222"><tspan font-weight="bold">AUC 0.939 with F1 0.087</tspan>.</text>
+  <text x="521" y="601" font-size="10.5" fill="#375623" font-weight="bold">All four are about the DATA, not the model.</text>
+
+  <!-- Landmines -->
+  <rect x="30" y="620" width="940" height="120" rx="6" fill="#FBE5E5" stroke="#C00000"/>
+  <text x="46" y="642" font-size="13" font-weight="bold" fill="#C00000">THE 5 TRAPS — each gives a plausible WRONG answer with no error raised (full list: docs/LANDMINES.md)</text>
+  <text x="46" y="664" font-size="11.5" fill="#222">1. <tspan font-weight="bold">oscd_train[0] is paris, not abudhabi</tspan> — torchgeo uses an unsorted glob. Resolve cities by NAME.</text>
+  <text x="46" y="682" font-size="11.5" fill="#222">2. <tspan font-weight="bold">torchgeo-loaded OSCD has crs=None</tspan> — you cannot report WHERE a change happened from it.</text>
+  <text x="46" y="700" font-size="11.5" fill="#222">3. <tspan font-weight="bold">uint16 wraps silently</tspan> — 1200 − 1600 = 65136. Cast to float32 first, always.</text>
+  <text x="46" y="718" font-size="11.5" fill="#222">4. <tspan font-weight="bold">Never report accuracy</tspan> — a do-nothing detector scores 96.8% at a 3.22% change rate.</text>
+  <text x="46" y="734" font-size="11.5" fill="#222">5. <tspan font-weight="bold">A threshold is fitted to a change rate</tspan> — train 2.30% → test 5.17% means it under-fires by design.</text>
+</svg>

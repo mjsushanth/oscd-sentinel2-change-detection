@@ -1,0 +1,204 @@
+{
+  "notebook": "03_exploratory_analysis.ipynb",
+  "data_provenance": "real",
+  "split_used": "train only (14 pairs); test split deliberately not loaded to avoid tuning on it",
+  "n_pairs": 14,
+  "total_pixels": 6517578,
+  "total_changed_pixels": 149748,
+  "changed_pct": 2.2976,
+  "radiometric_offset": {
+    "band": "B08 (NIR)",
+    "per_pair": {
+      "paris": 230.0,
+      "mumbai": 41.0,
+      "aguasclaras": 245.0,
+      "abudhabi": 175.0,
+      "nantes": -209.0,
+      "rennes": 302.0,
+      "bercy": 609.0,
+      "bordeaux": -435.0,
+      "hongkong": 148.0,
+      "pisa": -654.0,
+      "saclay_e": 606.0,
+      "beirut": -378.0,
+      "beihai": -347.0,
+      "cupertino": -20.0
+    },
+    "range_dn": [
+      -654.0,
+      609.0
+    ],
+    "median_abs_dn": 273.5,
+    "blind_vs_oracle_max_abs_deviation_dn": 23.0,
+    "blind_vs_oracle_correlation": 0.999822,
+    "note": "The label-free (all-pixel median) estimate matches the oracle (unchanged-pixels-only) estimate almost exactly, because change is only 3.22% of pixels. So the correction involves NO label leakage."
+  },
+  "separability_auc": {
+    "definition": "P(a randomly chosen changed pixel scores above a randomly chosen unchanged pixel). 0.5 = chance. Computed on a 60,000-pixel random subsample per pair.",
+    "per_pair": {
+      "paris": {
+        "auc_singleband_raw": 0.7867,
+        "auc_singleband_offsetcorrected": 0.8556,
+        "auc_cva_raw": 0.9123,
+        "auc_cva_offsetcorrected": 0.9407
+      },
+      "mumbai": {
+        "auc_singleband_raw": 0.7083,
+        "auc_singleband_offsetcorrected": 0.7138,
+        "auc_cva_raw": 0.8526,
+        "auc_cva_offsetcorrected": 0.8339
+      },
+      "aguasclaras": {
+        "auc_singleband_raw": 0.5992,
+        "auc_singleband_offsetcorrected": 0.6791,
+        "auc_cva_raw": 0.6832,
+        "auc_cva_offsetcorrected": 0.7429
+      },
+      "abudhabi": {
+        "auc_singleband_raw": 0.6816,
+        "auc_singleband_offsetcorrected": 0.7238,
+        "auc_cva_raw": 0.7457,
+        "auc_cva_offsetcorrected": 0.7926
+      },
+      "nantes": {
+        "auc_singleband_raw": 0.7318,
+        "auc_singleband_offsetcorrected": 0.7845,
+        "auc_cva_raw": 0.8546,
+        "auc_cva_offsetcorrected": 0.926
+      },
+      "rennes": {
+        "auc_singleband_raw": 0.6493,
+        "auc_singleband_offsetcorrected": 0.7877,
+        "auc_cva_raw": 0.8518,
+        "auc_cva_offsetcorrected": 0.9454
+      },
+      "bercy": {
+        "auc_singleband_raw": 0.5925,
+        "auc_singleband_offsetcorrected": 0.6917,
+        "auc_cva_raw": 0.6479,
+        "auc_cva_offsetcorrected": 0.7853
+      },
+      "bordeaux": {
+        "auc_singleband_raw": 0.625,
+        "auc_singleband_offsetcorrected": 0.6694,
+        "auc_cva_raw": 0.751,
+        "auc_cva_offsetcorrected": 0.8138
+      },
+      "hongkong": {
+        "auc_singleband_raw": 0.6749,
+        "auc_singleband_offsetcorrected": 0.6516,
+        "auc_cva_raw": 0.7862,
+        "auc_cva_offsetcorrected": 0.8083
+      },
+      "pisa": {
+        "auc_singleband_raw": 0.5082,
+        "auc_singleband_offsetcorrected": 0.5691,
+        "auc_cva_raw": 0.5569,
+        "auc_cva_offsetcorrected": 0.6752
+      },
+      "saclay_e": {
+        "auc_singleband_raw": 0.4616,
+        "auc_singleband_offsetcorrected": 0.5446,
+        "auc_cva_raw": 0.5076,
+        "auc_cva_offsetcorrected": 0.6382
+      },
+      "beirut": {
+        "auc_singleband_raw": 0.7342,
+        "auc_singleband_offsetcorrected": 0.8017,
+        "auc_cva_raw": 0.8265,
+        "auc_cva_offsetcorrected": 0.9111
+      },
+      "beihai": {
+        "auc_singleband_raw": 0.6561,
+        "auc_singleband_offsetcorrected": 0.7096,
+        "auc_cva_raw": 0.7785,
+        "auc_cva_offsetcorrected": 0.8566
+      },
+      "cupertino": {
+        "auc_singleband_raw": 0.8246,
+        "auc_singleband_offsetcorrected": 0.8043,
+        "auc_cva_raw": 0.9579,
+        "auc_cva_offsetcorrected": 0.9535
+      }
+    },
+    "means": {
+      "auc_singleband_raw": 0.6596,
+      "auc_singleband_offsetcorrected": 0.7133,
+      "auc_cva_raw": 0.7652,
+      "auc_cva_offsetcorrected": 0.8303
+    },
+    "pairs_at_or_below_chance_before": 2,
+    "pairs_at_or_below_chance_after": 0
+  },
+  "offset_predicts_performance": {
+    "n_pairs": 14,
+    "unit_of_observation": "pair, NOT pixel",
+    "abs_offset_vs_naive_auc": {
+      "pearson_r": -0.7976,
+      "pearson_p": 0.000632,
+      "spearman_rho": -0.7407,
+      "spearman_p": 0.002445
+    },
+    "abs_offset_vs_best_auc": {
+      "pearson_r": -0.6046,
+      "pearson_p": 0.022014
+    },
+    "caveats": [
+      "n=14, so p-values are suggestive rather than decisive",
+      "correlation, not demonstrated causation; seasonal gap is an untested confound",
+      "train split of one dataset only; generality unknown",
+      "offset is one scalar per band per pair and cannot capture spatial variation"
+    ]
+  },
+  "spatial_structure": {
+    "p_neighbour_changed_given_changed": {
+      "paris": 0.7784,
+      "mumbai": 0.9112,
+      "aguasclaras": 0.7652,
+      "abudhabi": 0.903,
+      "nantes": 0.8602,
+      "rennes": 0.8114,
+      "bercy": 0.8509,
+      "bordeaux": 0.8616,
+      "hongkong": 0.9217,
+      "pisa": 0.9022,
+      "saclay_e": 0.8877,
+      "beirut": 0.9137,
+      "beihai": 0.893,
+      "cupertino": 0.9332
+    },
+    "autocorrelation_lift": {
+      "paris": 270.4,
+      "mumbai": 35.6,
+      "aguasclaras": 41.0,
+      "abudhabi": 24.0,
+      "nantes": 75.8,
+      "rennes": 31.4,
+      "bercy": 115.7,
+      "bordeaux": 86.3,
+      "hongkong": 25.9,
+      "pisa": 55.1,
+      "saclay_e": 89.8,
+      "beirut": 34.0,
+      "beihai": 35.9,
+      "cupertino": 39.4
+    },
+    "lift_range": [
+      24.0,
+      270.4
+    ],
+    "total_change_objects": 1192,
+    "median_object_size_px": 39.0,
+    "max_object_size_px": 5899,
+    "objects_of_1_or_2_px": 97,
+    "pct_objects_1_or_2_px": 8.14,
+    "implication": "Effective sample size is closer to the ~1192 object count than the 149748 pixel count. Random pixel splits leak badly; splits must be by pair or tile."
+  },
+  "border_change_overlap": {
+    "border_width_px": 8,
+    "border_change_rate_pct": 2.059,
+    "interior_change_rate_pct": 2.3087,
+    "border_over_interior_ratio": 0.892,
+    "test_strength": "weak -- small border area, noisy ratio"
+  }
+}

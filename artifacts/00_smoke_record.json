@@ -1,0 +1,18 @@
+{
+  "notebook": "00_environment_smoke.ipynb",
+  "data_provenance": "synthetic",
+  "python": "3.12.13",
+  "numpy": "2.5.1",
+  "rasterio": "1.5.0",
+  "gdal_bundled": "3.12.1",
+  "torch": "2.13.0",
+  "mps_built": true,
+  "mps_available": true,
+  "cuda_available": false,
+  "device_selected": "mps",
+  "mps_cpu_max_abs_diff_512_matmul": 0.0,
+  "geotiff_roundtrip_exact": true,
+  "uint16_underflow_reproduced": true,
+  "nodata_mean_error_percent": 8.333,
+  "checkpoints_passed": 8
+}

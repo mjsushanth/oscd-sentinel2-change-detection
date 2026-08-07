@@ -1,0 +1,116 @@
+{
+  "notebook": "01_imagery_foundations.ipynb",
+  "data_provenance": "real",
+  "band_table_source": "https://sentiwiki.copernicus.eu/web/s2-mission (fetched 2026-07-28)",
+  "reflectance_formula_source": "https://sentiwiki.copernicus.eu/web/s2-products (fetched 2026-07-28)",
+  "esa_vs_disk_resolution_match": true,
+  "l1c_contract": {
+    "dn_min": 1,
+    "dn_max": 32767,
+    "nodata_dn": 0,
+    "quantification_value": 10000,
+    "radio_add_offset_applies_to_oscd": false,
+    "radio_add_offset_reasoning": "OSCD imagery is 2015-2018, predating Processing Baseline 04.00 (2022-01-25) which introduced the offset. Inference from verified dates, not read from OSCD metadata (OSCD ships no product XML)."
+  },
+  "oscd_dn_measured": {
+    "values_checked": 249483364,
+    "observed_min": 0,
+    "observed_max": 36017,
+    "observed_max_location": "milano/date2",
+    "n_dn_zero": 7000,
+    "pct_dn_zero": 0.0028058,
+    "n_dn_above_spec_max": 5,
+    "pct_dn_above_spec_max": 2e-06,
+    "max_as_reflectance": 3.6017
+  },
+  "spectral_clustering": {
+    "city": "hongkong",
+    "date": "20160927",
+    "n_clusters": 5,
+    "n_pixels_sampled": 40000,
+    "n_pixels_assigned": 375300,
+    "cluster_names_by_nir_rank": [
+      "water",
+      "mixed / unclear",
+      "built-up / bare",
+      "dense vegetation",
+      "dense vegetation"
+    ],
+    "cluster_sizes_by_nir_rank": [
+      100090,
+      68229,
+      41564,
+      94177,
+      71240
+    ],
+    "method_note": "Unsupervised k-means on 13-band reflectance. Deliberately NOT index-selected, so that notebook 02's indices are validated by this structure rather than circularly assumed by it."
+  },
+  "nodata_border_test": {
+    "hypothesis": "DN == 0 pixels are concentrated at image borders",
+    "border_width_px": 2,
+    "pixel_positions_checked": 19191028,
+    "pixels_with_zero_any_band": 2577,
+    "pct_of_zeros_on_border": 82.85,
+    "border_share_of_area_pct": 1.208,
+    "enrichment_vs_chance": 68.6,
+    "pairs_with_zeros": 20,
+    "pairs_checked": 48,
+    "verdict": "edge hypothesis SUPPORTED"
+  },
+  "band_signal": {
+    "city": "hongkong",
+    "surface_mean_contrast": 0.05427,
+    "atmospheric_mean_contrast": 0.00832,
+    "contrast_ratio": 6.52,
+    "atmospheric_bands": [
+      "B01",
+      "B09",
+      "B10"
+    ]
+  },
+  "cloud_screen_heuristic": {
+    "definition": "mean reflectance > 0.35 AND std < 0.06, computed over the 10 SURFACE bands only (B01/B09/B10 excluded -- including them makes the flatness test unreachable)",
+    "status": "HEURISTIC. Measured values VERIFIED; interpretation as CLOUD is UNVERIFIED.",
+    "known_confound": "Top-ranked pairs are arid cities (dubai, abudhabi, lasvegas). Desert sand is bright and spectrally flat, so the strongest detections are probably bare ground, not cloud. Do NOT use this ranking as a cloud ranking.",
+    "worst_pairs": [
+      {
+        "city": "dubai",
+        "date1_pct": 11.8987,
+        "date2_pct": 10.569
+      },
+      {
+        "city": "abudhabi",
+        "date1_pct": 4.6761,
+        "date2_pct": 7.0678
+      },
+      {
+        "city": "lasvegas",
+        "date1_pct": 0.8785,
+        "date2_pct": 0.5185
+      },
+      {
+        "city": "rio",
+        "date1_pct": 0.3737,
+        "date2_pct": 0.4429
+      },
+      {
+        "city": "aguasclaras",
+        "date1_pct": 0.1876,
+        "date2_pct": 0.3591
+      }
+    ]
+  },
+  "b10_cirrus": {
+    "city": "hongkong",
+    "b10_mean_reflectance": 0.00154,
+    "b08_mean_reflectance": 0.17892,
+    "b10_std": 0.00034,
+    "b08_std": 0.08132,
+    "conclusion": "B10 carries negligible surface signal; it is a cirrus detector."
+  },
+  "resampling_evidence": {
+    "b11_native_distinct_dn": 4799,
+    "b11_rect_distinct_dn": 5327,
+    "conclusion": "Interpolating resample (not nearest-neighbour), since distinct-value count rose. Exact kernel still UNVERIFIED."
+  }
+}

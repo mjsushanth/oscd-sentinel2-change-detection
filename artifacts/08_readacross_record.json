@@ -1,0 +1,206 @@
+{
+ "script": "scripts/run_readacross.py",
+ "read_across_id": "R1",
+ "date_utc": "2026-07-29T04:55:49Z",
+ "question": "Ablation A2 dropped B01/B09/B10 for the LEARNED model only. Does the same drop help the CLASSICAL baselines, which still use all 13 bands and supply the headline floor?",
+ "methodology": {
+  "protocol": "identical to notebook 04: percentile tuned on 14 train pairs, reported on 10 test pairs",
+  "percentile_grid": [
+   90.0,
+   93.0,
+   95.0,
+   96.0,
+   96.78,
+   97.5,
+   98.0,
+   99.0,
+   99.5
+  ],
+  "bands_dropped_in_10band_arm": [
+   "B01",
+   "B09",
+   "B10"
+  ],
+  "surface_bands": [
+   "B02",
+   "B03",
+   "B04",
+   "B05",
+   "B06",
+   "B07",
+   "B08",
+   "B8A",
+   "B11",
+   "B12"
+  ],
+  "metric_type": "PIXEL-counting (not object-counting)",
+  "data_provenance": "real"
+ },
+ "tuned_percentile": {
+  "absdiff_corrected__10band": 97.5,
+  "absdiff_corrected__13band": 97.5,
+  "cva_corrected__10band": 97.5,
+  "cva_corrected__13band": 97.5
+ },
+ "test_results": {
+  "absdiff_corrected__10band": {
+   "f1": {
+    "mean": 0.2375,
+    "std": 0.1493
+   },
+   "iou": {
+    "mean": 0.1429,
+    "std": 0.0967
+   },
+   "precision": {
+    "mean": 0.3941,
+    "std": 0.3199
+   },
+   "recall": {
+    "mean": 0.2176,
+    "std": 0.1267
+   }
+  },
+  "absdiff_corrected__13band": {
+   "f1": {
+    "mean": 0.2371,
+    "std": 0.1498
+   },
+   "iou": {
+    "mean": 0.1427,
+    "std": 0.097
+   },
+   "precision": {
+    "mean": 0.3939,
+    "std": 0.3206
+   },
+   "recall": {
+    "mean": 0.217,
+    "std": 0.1284
+   }
+  },
+  "cva_corrected__10band": {
+   "f1": {
+    "mean": 0.232,
+    "std": 0.1514
+   },
+   "iou": {
+    "mean": 0.1395,
+    "std": 0.0976
+   },
+   "precision": {
+    "mean": 0.387,
+    "std": 0.3197
+   },
+   "recall": {
+    "mean": 0.21,
+    "std": 0.1327
+   }
+  },
+  "cva_corrected__13band": {
+   "f1": {
+    "mean": 0.2321,
+    "std": 0.1515
+   },
+   "iou": {
+    "mean": 0.1396,
+    "std": 0.0976
+   },
+   "precision": {
+    "mean": 0.3872,
+    "std": 0.3198
+   },
+   "recall": {
+    "mean": 0.2102,
+    "std": 0.1334
+   }
+  }
+ },
+ "per_city_test_f1": {
+  "absdiff_corrected__10band": {
+   "valencia": 0.03458,
+   "milano": 0.23451,
+   "montpellier": 0.45335,
+   "chongqing": 0.28274,
+   "rio": 0.30915,
+   "norcia": 0.05811,
+   "dubai": 0.23939,
+   "saclay_w": 0.01962,
+   "brasilia": 0.2935,
+   "lasvegas": 0.45026
+  },
+  "absdiff_corrected__13band": {
+   "valencia": 0.03396,
+   "milano": 0.23713,
+   "montpellier": 0.45495,
+   "chongqing": 0.28292,
+   "rio": 0.3102,
+   "norcia": 0.05526,
+   "dubai": 0.23978,
+   "saclay_w": 0.01887,
+   "brasilia": 0.2884,
+   "lasvegas": 0.44935
+  },
+  "cva_corrected__10band": {
+   "valencia": 0.02555,
+   "milano": 0.23448,
+   "montpellier": 0.44831,
+   "chongqing": 0.26283,
+   "rio": 0.29272,
+   "norcia": 0.04624,
+   "dubai": 0.24489,
+   "saclay_w": 0.01412,
+   "brasilia": 0.2977,
+   "lasvegas": 0.45272
+  },
+  "cva_corrected__13band": {
+   "valencia": 0.02523,
+   "milano": 0.23568,
+   "montpellier": 0.44843,
+   "chongqing": 0.26304,
+   "rio": 0.29321,
+   "norcia": 0.04567,
+   "dubai": 0.24486,
+   "saclay_w": 0.01424,
+   "brasilia": 0.29751,
+   "lasvegas": 0.45268
+  }
+ },
+ "paired_deltas": {
+  "absdiff_corrected": {
+   "per_city_delta": {
+    "valencia": 0.00062,
+    "milano": -0.00262,
+    "montpellier": -0.0016,
+    "chongqing": -0.00018,
+    "rio": -0.00105,
+    "norcia": 0.00285,
+    "dubai": -0.00039,
+    "saclay_w": 0.00075,
+    "brasilia": 0.0051,
+    "lasvegas": 0.00091
+   },
+   "cities_improved": 5,
+   "cities_total": 10,
+   "mean_delta_f1": 0.00044
+  },
+  "cva_corrected": {
+   "per_city_delta": {
+    "valencia": 0.00032,
+    "milano": -0.0012,
+    "montpellier": -0.00012,
+    "chongqing": -0.00021,
+    "rio": -0.00049,
+    "norcia": 0.00057,
+    "dubai": 3e-05,
+    "saclay_w": -0.00012,
+    "brasilia": 0.00019,
+    "lasvegas": 4e-05
+   },
+   "cities_improved": 5,
+   "cities_total": 10,
+   "mean_delta_f1": -0.0001
+  }
+ },
+ "seconds": 5.0
+}

@@ -1,0 +1,280 @@
+{
+  "notebook": "06_results_synthesis.ipynb",
+  "data_provenance": "none -- reads artifacts/*.json only",
+  "records_loaded": [
+    "baselines",
+    "eda",
+    "foundations",
+    "indices",
+    "landscape",
+    "learned",
+    "smoke"
+  ],
+  "records_missing": [],
+  "master_table": [
+    {
+      "detector": "absdiff",
+      "family": "classical",
+      "auc": 0.730255556623767,
+      "f1": 0.2276,
+      "f1_std": 0.15,
+      "iou": 0.1366,
+      "iou_std": 0.0979,
+      "precision": 0.3879,
+      "recall": 0.2063
+    },
+    {
+      "detector": "absdiff_corrected",
+      "family": "classical",
+      "auc": 0.8086257948667743,
+      "f1": 0.2371,
+      "f1_std": 0.1498,
+      "iou": 0.1427,
+      "iou_std": 0.097,
+      "precision": 0.3939,
+      "recall": 0.217
+    },
+    {
+      "detector": "ratio",
+      "family": "classical",
+      "auc": 0.6796923167414951,
+      "f1": 0.1799,
+      "f1_std": 0.1352,
+      "iou": 0.1052,
+      "iou_std": 0.0864,
+      "precision": 0.3166,
+      "recall": 0.1549
+    },
+    {
+      "detector": "cva",
+      "family": "classical",
+      "auc": 0.734164701111285,
+      "f1": 0.2261,
+      "f1_std": 0.1512,
+      "iou": 0.1358,
+      "iou_std": 0.0981,
+      "precision": 0.3861,
+      "recall": 0.2037
+    },
+    {
+      "detector": "cva_corrected",
+      "family": "classical",
+      "auc": 0.803106476698605,
+      "f1": 0.2321,
+      "f1_std": 0.1515,
+      "iou": 0.1396,
+      "iou_std": 0.0976,
+      "precision": 0.3872,
+      "recall": 0.2102
+    },
+    {
+      "detector": "cva_indices",
+      "family": "classical",
+      "auc": 0.7042843545712871,
+      "f1": 0.1707,
+      "f1_std": 0.1422,
+      "iou": 0.1004,
+      "iou_std": 0.092,
+      "precision": 0.2223,
+      "recall": 0.1755
+    },
+    {
+      "detector": "SiameseUNet (learned)",
+      "family": "learned",
+      "auc": NaN,
+      "f1": 0.3576,
+      "f1_std": 0.2258,
+      "iou": 0.2412,
+      "iou_std": 0.1716,
+      "precision": 0.3737,
+      "recall": 0.4658
+    }
+  ],
+  "best_classical": {
+    "detector": "absdiff_corrected",
+    "f1": 0.2371,
+    "iou": 0.1427
+  },
+  "learned": {
+    "detector": "SiameseUNet (learned)",
+    "f1": 0.3576,
+    "iou": 0.2412,
+    "f1_ratio_vs_best_classical": 1.508
+  },
+  "mean_threshold_transfer_penalty_pct": 24.24,
+  "prediction_scorecard": [
+    {
+      "n": 1,
+      "made_in": "nb01",
+      "prediction": "ESA's documented band resolutions will match the raster sizes on disk",
+      "outcome": "HELD",
+      "evidence": "esa_vs_disk_resolution_match = True; 10/20/60 m groupings matched band for band, width ratios 1.00:2.00:5.99"
+    },
+    {
+      "n": 2,
+      "made_in": "nb01",
+      "prediction": "DN == 0 pixels are concentrated at image borders (cropping artefacts)",
+      "outcome": "HELD",
+      "evidence": "82.85% of zeros within 2 px of a border occupying 1.208% of the area = 68.6x enrichment"
+    },
+    {
+      "n": 3,
+      "made_in": "nb01",
+      "prediction": "B10 (cirrus) carries almost no surface signal over land",
+      "outcome": "HELD",
+      "evidence": "B10 mean reflectance 0.00154 vs B08 0.17892; surface bands carry 6.52x the spatial contrast of the atmospheric ones"
+    },
+    {
+      "n": 4,
+      "made_in": "nb02",
+      "prediction": "each spectral index separates the surface type its name claims",
+      "outcome": "HELD (with caveats)",
+      "evidence": "6 pass / 0 fail against unsupervised cluster spectra. But NBR passed for the wrong reason (no burns in OSCD) and BSI/NDBI were not independently separable"
+    },
+    {
+      "n": 5,
+      "made_in": "nb03",
+      "prediction": "the label-free radiometric offset predicts how well differencing will work",
+      "outcome": "HELD, and reproduced independently",
+      "evidence": "nb03: r = -0.7976 (p = 0.000632); nb04 measured r = -0.592 for the corrected variant in separately written code"
+    },
+    {
+      "n": 6,
+      "made_in": "nb03",
+      "prediction": "a label-free offset estimate will match the ground-truth-informed one",
+      "outcome": "HELD",
+      "evidence": "max deviation 23.0 DN, correlation 0.999822"
+    },
+    {
+      "n": 7,
+      "made_in": "nb04",
+      "prediction": "Otsu will struggle on OSCD because its bimodality assumption fails",
+      "outcome": "HELD on train, INVERTED on test",
+      "evidence": "worse than the tuned percentile on train as predicted; better on test -- but for a diagnosed reason (the tuned threshold encodes train's 2.30% change rate while test is 5.17%), not because Otsu is better"
+    },
+    {
+      "n": 8,
+      "made_in": "nb04",
+      "prediction": "index-space change detection will be the MOST robust, since indices are brightness-invariant and brightness is the dominant nuisance",
+      "outcome": "FALSIFIED",
+      "evidence": "cva_indices came LAST on both AUC and F1; AUC deficit 0.1043 against absdiff_corrected. The deficit is in AUC (threshold-free), so it is a real information deficit"
+    },
+    {
+      "n": 9,
+      "made_in": "nb03",
+      "prediction": "with ~1,192 change objects, a model with many parameters will overfit and per-pair metrics will be noisy",
+      "outcome": "HELD, emphatically",
+      "evidence": "225.4 parameters per change object; training loss fell 1.8366 -> 1.252 while validation AP peaked at epoch 3 of 24 and then oscillated between 0.1551 and 0.3503"
+    }
+  ],
+  "scorecard_summary": {
+    "held": 8,
+    "falsified": 1,
+    "mixed": 0,
+    "total": 9
+  },
+  "failures": [
+    {
+      "what": "Naive single-band differencing",
+      "how_badly": "mean AUC 0.660; 2 of 14 train pairs at or below chance (saclay_e 0.462)",
+      "diagnosed_cause": "It measures signal + nuisance and reports the sum. The date-to-date radiometric offset reaches 654 DN, comparable to the change signal itself.",
+      "fixed": "Yes -- label-free per-band offset correction plus all 13 bands: AUC 0.660 -> 0.830"
+    },
+    {
+      "what": "Otsu thresholding on the raw score",
+      "how_badly": "clearly worse than a tuned percentile on the train split",
+      "diagnosed_cause": "Otsu assumes a bimodal histogram. At 3.22% positives the change 'hump' barely dents the distribution, so the cut is pulled into the dominant mode -- reproduced in changedet.py's self-check, where a 1% minority put the cut at 10.21 inside a mode centred on 10.",
+      "fixed": "Partly -- percentile thresholding is better, but see the next row"
+    },
+    {
+      "what": "Transferring a tuned threshold to unseen cities",
+      "how_badly": "costs 24.2% of achievable F1",
+      "diagnosed_cause": "A threshold is a parameter fitted to a CHANGE RATE. Tuned on train (2.30%) and applied to test (5.17%), it flags roughly half the pixels it should -- confirmed by the under-firing signature of high precision with low recall.",
+      "fixed": "No. This is the largest unaddressed engineering problem in the project."
+    },
+    {
+      "what": "Index-space change detection (cva_indices)",
+      "how_badly": "last of six scorers on both AUC and F1",
+      "diagnosed_cause": "UNVERIFIED among three candidates: normalized differences amplify noise where both bands are small; indices discard absolute magnitude, which may BE the signal for new concrete; five correlated indices span less than 13 bands.",
+      "fixed": "No -- and not yet even explained. Ranked below as ablation A2."
+    },
+    {
+      "what": "The cloud-screening heuristic",
+      "how_badly": "first version could never fire (0.000% everywhere); the fixed version's top hits are desert cities",
+      "diagnosed_cause": "Version 1 computed flatness across all 13 bands, including B10 at ~0.0015 reflectance, making the spread large for every pixel -- an unreachable threshold. Version 2 measures 'bright and flat', which in an arid city describes the ground.",
+      "fixed": "No. Explicitly abandoned rather than reported; the ranking is not carried forward."
+    },
+    {
+      "what": "Training stability of the learned model",
+      "how_badly": "validation AP peaked at epoch 3 of 24, then oscillated 0.1551-0.3503",
+      "diagnosed_cause": "225.4 parameters per independent change object. Capacity vastly exceeds signal, so memorisation outpaces generalisation.",
+      "fixed": "No. Mitigated by dropout, augmentation and AP-based early selection, not solved."
+    }
+  ],
+  "unfixed_failures": 4,
+  "ablations_ranked": [
+    {
+      "id": "A1",
+      "name": "Multi-seed rerun of the learned experiment",
+      "cost": "~15 min (5 seeds x 3 min)",
+      "resolves": "Whether the headline 1.51x is stable. Two runs of nominally the same experiment already differed by 0.04 F1 -- a third of the improvement over baseline. This is the cheapest check on the project's headline claim and it is undone.",
+      "priority": "HIGHEST -- it bears on a number already in the README"
+    },
+    {
+      "id": "A2",
+      "name": "13 bands vs 10 surface bands",
+      "cost": "~3 min (one training run)",
+      "resolves": "Whether the three atmospheric bands (B01, B09, B10) help, hurt, or are neutral. B10 carries 0.9% of B08's signal level, so it is plausibly just a noise channel the model must learn to ignore. Also the cleanest first probe at WHY index-space detection failed, since it isolates dimensionality from information content.",
+      "priority": "HIGH -- cheap, and directly tests an unexplained negative result"
+    },
+    {
+      "id": "A3",
+      "name": "Adaptive per-scene threshold from label-free statistics",
+      "cost": "~1 hour",
+      "resolves": "The largest measured engineering loss in the project: 24% of achievable F1. Otsu adapts but assumes bimodality; a threshold set from a change rate PREDICTED from scene statistics would be legitimate and might recover much of the oracle gap.",
+      "priority": "HIGH -- biggest single addressable error source"
+    },
+    {
+      "id": "A4",
+      "name": "Train on LEVIR-CD instead of OSCD",
+      "cost": "~1-2 hours",
+      "resolves": "Whether the binding constraint is DATA VOLUME or SPECTRAL DEPTH. LEVIR-CD has 637 pairs versus 24, at fixed 1024x1024 so no tiling is needed -- but RGB only. If the model does much better there, volume was the problem and the 13 bands were not buying much. Data is already downloaded and verified.",
+      "priority": "MEDIUM-HIGH -- would reframe the whole project's conclusion"
+    },
+    {
+      "id": "A5",
+      "name": "Object-level metrics alongside pixel metrics",
+      "cost": "~30 min",
+      "resolves": "Whether the detectors find CHANGE OBJECTS or merely changed pixels. Every metric in this project is pixel-counting and therefore dominated by the few large objects (median object is 39 px; the largest is 5,899). 'Did you find the new building?' is the question a user actually asks.",
+      "priority": "MEDIUM -- changes what is being measured, not how well"
+    },
+    {
+      "id": "A6",
+      "name": "Morphological post-processing",
+      "cost": "~20 min",
+      "resolves": "Whether cheap spatial post-processing helps. Change is clumped (autocorrelation lift 24x-270x) but every detector here decides each pixel independently. Removing components below a minimum size should raise precision almost free.",
+      "priority": "MEDIUM -- likely a small, reliable gain"
+    },
+    {
+      "id": "A7",
+      "name": "Cross-validate the validation-city choice",
+      "cost": "~15 min",
+      "resolves": "Whether holding out nantes/rennes/beihai specifically mattered. The choice was arbitrary and with 14 train pairs the result may be sensitive to it.",
+      "priority": "MEDIUM -- affects confidence in the model-selection step"
+    },
+    {
+      "id": "A8",
+      "name": "Resolution-choice effect on final metrics",
+      "cost": "~30 min",
+      "resolves": "Whether notebook 02's 0.88%-mean / 24.9%-worst NDBI disagreement moves F1 at all. Now known to be smaller than the thresholding effect, so demoted from its earlier priority.",
+      "priority": "LOW -- superseded in importance by A3"
+    }
+  ],
+  "headline_caveats": [
+    "n=10 test pairs; every per-pair std is a large fraction of its mean, so differences between adjacent detectors in the master table are not resolvable.",
+    "All metrics are PIXEL-counting and whole-image; object-level performance is unmeasured.",
+    "The learned model's 1.51x margin has not been checked across seeds, and two runs of nominally the same experiment differed by 0.04 F1.",
+    "No comparison to published OSCD results is made anywhere in this project, because no published figure was fetched. Published deep-learning results are believed better; that belief is UNVERIFIED and no number is quoted.",
+    "Everything is measured on OSCD only. LEVIR-CD is downloaded and verified but unused."
+  ]
+}
