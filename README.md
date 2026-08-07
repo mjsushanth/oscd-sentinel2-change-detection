@@ -35,41 +35,14 @@ OSCD, 10 held-out cities, whole-image pixel metrics, every threshold chosen with
 | classical `absdiff_corrected` | 0.237 ±0.150 | 0.143 ±0.097 | 0.283 | 1.00x |
 | **Siamese U-Net, all 13 bands (4 seeds)** | **0.378 ±0.025** | **0.257** | **0.431 ±0.031** | **1.60x** (per-seed 1.43–1.71x) |
 
-Average precision is *threshold-free* — it measures how well the detector ranks real change above
-everything else, with no cutoff involved. Its ratio (1.53x) nearly matches the F1 ratio (1.60x),
-which is how we know the gain is detection quality and not a lucky cutoff.
-
 A small neural network finds about **1.6x as much real change** as the best arithmetic baseline.
-Every restart beat the baseline, so the direction is solid. It is also **not a working system.**
+That is a genuine improvement, and it is **not a working system** — the number carries real
+limits, and they are not footnotes.
 
-The headline uses **all 13 bands** because that configuration was fixed before any model ran. A
-10-band variant scores higher (F1 0.432, 1.82x) and is reported as **ablation A2**, *not* as the
-headline: it was chosen on the test split, and this project's own rule forbids that
-([LANDMINES §15](docs/LANDMINES.md)). Corrected in response to review finding `RD-20260729-02`.
-
-### Read the caveats with the numbers, not after them
-
-- **The spread is a large fraction of the effect.** Per-pair σ is ±0.150 on the baseline; the
-  learned model's four restarts span 0.339–0.404 F1. The direction is solid, the exact figure is
-  not — hence a range.
-- **Both detectors are weak in absolute terms.** IoU 0.257 means predicted and true change regions
-  agree on about a quarter of their combined area. "1.60x the baseline" does not mean "it works."
-- **The gain is mostly recall, but not only recall.** Recall rises 2.14x and precision *also* rises
-  1.13x. The model finds much more real change without becoming less trustworthy when it fires.
-- **The gain is a better score, not a better-placed cutoff.** Threshold-free AP gives 1.525x;
-  honestly-thresholded F1 gives 1.596x. Give **both** detectors a perfect per-scene cutoff and the
-  learned model still wins 1.456x. Thresholding is worth roughly **10%** of the gap.
-- **Against published work this is real but short of the field.** Daudt, Le Saux & Boulch (ICIP
-  2018) report **F1 57.92** on OSCD using all 13 bands and **the same 14/10 city split**. This gets
-  **37.85** as a mean over test cities, or **45.53** pooled over all pixels. Published work is
-  ~1.3–1.5x better depending on which convention is fair — and the paper does not state which it
-  used, so both of ours are quoted rather than the flattering one. Their best architecture is the
-  same shared-encoder-absolute-difference design used here, arrived at independently.
-- **Honest thresholding costs 24.2% of achievable F1, and none of it has been recovered.** Ablation
-  A3 tried four label-free fixes and recovered **0%**. E020 then tried the established literature
-  (this task is called **quantification**) and got a genuinely better rate estimator — 1.24x — that
-  the same protocol still **declines**. Three refusals in, the diagnosis has changed: what blocks
-  this is the validation split, not the estimator.
+**→ Before quoting this number, read [docs/00_START_HERE.md](docs/00_START_HERE.md) §4, "What is
+real vs what is not."** It explains how to interpret the table, why 13 bands and not the
+higher-scoring 10-band variant, and how this compares to published work. Every figure is sourced
+in [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md).
 
 ---
 
@@ -85,9 +58,9 @@ each one had been written down as true, and each cost compute to overturn:
 | 3 | \|offset\| predicts detectability | Failed the first out-of-sample test it was ever given: held-out **R² = −0.03**. |
 | 4 | This is a competitive detector | Fetching the reference paper put mean-per-pair F1 (**37.85**) essentially on the patch baseline (**37.69**) that paper reports *beating*, against its best of 57.92. |
 
-Plus genuine negative results: index-space detection fails, and for neither of the two mechanisms
-proposed for it; label-free threshold adaptation recovers 0% of what honest thresholding costs; the
-reviewer-proposed mechanism for the learned gain dissolves into a ceiling artefact.
+Several things that looked like they should work simply did not, and the failures were measured
+rather than guessed. Those negative results cost real compute and are written up in full in
+[docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md).
 
 **→ [docs/LANDMINES.md](docs/LANDMINES.md)** — 16 traps that give plausible **wrong** answers with
 no error raised. The most useful thing here.
@@ -181,36 +154,14 @@ subsampled, and the subsampling is always stated in the notebook that does it.
 | 6 | [05_first_learned_experiment](notebooks/05_first_learned_experiment.ipynb) | The Siamese U-Net on MPS. Beats the floor. |
 | 7 | [06_results_synthesis](notebooks/06_results_synthesis.ipynb) | Every detector in one table, the prediction scorecard, ranked ablations. |
 
-### Start here if you are arriving cold
+### Documentation
 
-| Doc | For | Time |
-|:--|:--|:--|
-| [00_START_HERE.md](docs/00_START_HERE.md) | orientation: what is real vs not, the 5 traps | **5 min** |
-| [FUNDAMENTALS_FOR_BEGINNERS.md](docs/FUNDAMENTALS_FOR_BEGINNERS.md) | the whole domain from absolute zero | 20 min |
-| [LANDMINES.md](docs/LANDMINES.md) | **16 traps that fail silently** | before coding |
-| [DECISIONS.md](docs/DECISIONS.md) | 35 decisions, what was rejected, **what would reverse each** | before changing design |
-| [CODE_MAP.md](docs/CODE_MAP.md) | what every file and function is for | when lost |
-| [DOCUMENTATION_INDEX.md](docs/DOCUMENTATION_INDEX.md) | everything, routed by what you want to do | any time |
+New here? Start with [docs/00_START_HERE.md](docs/00_START_HERE.md) — orientation in 5 minutes.
+No remote sensing background? [docs/FUNDAMENTALS_FOR_BEGINNERS.md](docs/FUNDAMENTALS_FOR_BEGINNERS.md)
+covers the domain from absolute zero.
 
-### Everything else
-
-| Doc | For |
-|:--|:--|
-| [EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md) | 20 experiments (E001–E020), chronological, with honest results and the prediction scorecard |
-| [READ_ACROSS.md](docs/READ_ACROSS.md) | register of late findings pushed back through earlier work |
-| [REVIEW_RESPONSES.md](docs/REVIEW_RESPONSES.md) | replies to review findings by ID, including "considered and declined, because X" |
-| [REVIEW_QUEUE.md](reviews/REVIEW_QUEUE.md) | the external review that forced deflations 1, 2 and 4 — 16 findings |
-| [GLOSSARY.md](docs/GLOSSARY.md) | every domain term, one line each |
-| [TechNotes_NuisanceVsSignal.md](docs/TechNotes_NuisanceVsSignal.md) | working notes on the central problem, wrong turns included |
-| [dataset_dossier.md](docs/dataset_dossier.md) | candidate datasets, measured sizes, licences, access notes |
-| [benchmark_landscape.md](docs/benchmark_landscape.md) | OSCD, LEVIR-CD, LEVIR-CD+, S2Looking, WHU-CD — and what each is *not* evidence for |
-| [sar_vs_optical.md](docs/sar_vs_optical.md) | radar vs optical, and how each fails. Optical half measured; SAR half is an explicit reading list |
-| [agent_architecture.md](docs/agent_architecture.md) | how a grounded-citation agent would consume these primitives, and the designs these findings **forbid** |
-| [data/README.md](data/README.md) | dataset provenance: source URL, licence, access date, measured size |
-
-The same knowledge appears in deliberately different shapes — narrative notebook, lookup table,
-executable module, colour-zoned spreadsheet (`Knowledge_Docs/`). Writing a thing twice catches
-errors that writing it once does not.
+**[docs/DOCUMENTATION_INDEX.md](docs/DOCUMENTATION_INDEX.md) routes everything else** — 15
+documents, organised by what you are trying to do.
 
 ---
 
@@ -240,18 +191,6 @@ notebook, it belongs in `src/remsense/` and gets a test.
 - A number is not a fact until it **names its arm.** Subset results are labelled as subset results;
   a number from 200 tiles on a laptop is not a leaderboard number, and every place that could be
   confused says so.
-
----
-
-## Status
-
-Engineering complete. The research question is narrower than it started and better posed for it.
-
-Next, in order of value: a matched-metric comparison against the reference paper's exact
-convention · leave-one-city-out selection so the threshold protocol stops refusing every adaptive
-strategy · training on LEVIR-CD's 31,333 change instances, which is downloaded and unblocked but
-which no experiment here uses (recorded honestly as [D-06](docs/DECISIONS.md), this project's
-weakest resource decision).
 
 ---
 
