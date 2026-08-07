@@ -48,19 +48,12 @@ in [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md).
 
 ## Why this repository is worth reading
 
-Not for the detector. For the **four narratives this project deflated with its own later work** —
-each one had been written down as true, and each cost compute to overturn:
+Not for the detector. Four claims this project had written down as true were later overturned by
+its own work — including the headline number, which was revised downward once the way it had been
+chosen was found to be unsound.
 
-| # | The claim | What killed it |
-|:--|:--|:--|
-| 1 | Headline is 1.82x | The winning arm was selected on the **test split**, against the project's own §15. Restored to 1.60x. |
-| 2 | "Nearly all the advantage is threshold placement" | Measured on one unlucky restart, in ROC-AUC, which understates ranking when positives are rare. Withdrawn. |
-| 3 | \|offset\| predicts detectability | Failed the first out-of-sample test it was ever given: held-out **R² = −0.03**. |
-| 4 | This is a competitive detector | Fetching the reference paper put mean-per-pair F1 (**37.85**) essentially on the patch baseline (**37.69**) that paper reports *beating*, against its best of 57.92. |
-
-Several things that looked like they should work simply did not, and the failures were measured
-rather than guessed. Those negative results cost real compute and are written up in full in
-[docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md).
+Those four, and the negative results that cost real compute to establish, are recorded with what
+killed each one in [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md).
 
 **→ [docs/LANDMINES.md](docs/LANDMINES.md)** — 16 traps that give plausible **wrong** answers with
 no error raised. The most useful thing here.
@@ -153,15 +146,6 @@ subsampled, and the subsampling is always stated in the notebook that does it.
 | 5 | [04_change_detection_baselines](notebooks/04_change_detection_baselines.ipynb) | Classical baselines plus metrics built by hand. Honest floor: F1 0.237. |
 | 6 | [05_first_learned_experiment](notebooks/05_first_learned_experiment.ipynb) | The Siamese U-Net on MPS. Beats the floor. |
 | 7 | [06_results_synthesis](notebooks/06_results_synthesis.ipynb) | Every detector in one table, the prediction scorecard, ranked ablations. |
-
-### Documentation
-
-New here? Start with [docs/00_START_HERE.md](docs/00_START_HERE.md) — orientation in 5 minutes.
-No remote sensing background? [docs/FUNDAMENTALS_FOR_BEGINNERS.md](docs/FUNDAMENTALS_FOR_BEGINNERS.md)
-covers the domain from absolute zero.
-
-**[docs/DOCUMENTATION_INDEX.md](docs/DOCUMENTATION_INDEX.md) routes everything else** — 15
-documents, organised by what you are trying to do.
 
 ---
 
